@@ -67,7 +67,7 @@ button{cursor:pointer}
 /* ---------- tools grid ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:30px}
 .tool{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
-  padding:20px;color:var(--ink);transition:border-color .15s,transform .15s;display:flex;flex-direction:column;gap:8px}
+  padding:20px;color:var(--ink);transition:border-color .15s,transform .15s;display:flex;flex-direction:column;gap:8px;text-decoration:none;cursor:pointer}
 .tool:hover{border-color:var(--tc,var(--accent));transform:translateY(-2px)}
 .tool.active{border-color:var(--tc,var(--accent));box-shadow:0 0 0 2px var(--tc,var(--accent)) inset}
 .tool .ic{width:48px;height:48px;border-radius:13px;background:var(--tc);color:#fff;display:grid;place-items:center}
@@ -356,6 +356,7 @@ footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.88rem}
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
+  <!-- bambu:seo-tool -->
   <footer>
     <p data-i18n-html="footer"><b>BambuPDF</b> — converter, organizar e editar arquivos rápido, direto do navegador. Nenhum arquivo sai do seu aparelho.</p>
     <nav class="family" data-i18n-aria="familyAria" aria-label="Família Bambu — outros sites">
@@ -477,7 +478,7 @@ function setBambuLang(lang, opts){
     try{
       var url = new URL(window.location.href);
       url.searchParams.set("lang", lang);
-      window.history.replaceState(null, "", url.toString());
+      window.history.replaceState(window.history.state, "", url.toString());
     }catch(e){}
   }
   bambuApplyStatic();
@@ -605,14 +606,14 @@ function renderGrid(){
   grid.innerHTML="";
   TOOLS.forEach(function(tool){
     var txt=toolText(tool);
-    var b=document.createElement("button");
-    b.type="button"; b.className="tool"+(state.tool.id===tool.id?" active":""); b.dataset.id=tool.id;
+    var b=document.createElement("a");
+    b.href="/pdf/"+BAMBU_TOOL_SLUGS[tool.id]+"/"; b.className="tool"+(state.tool.id===tool.id?" active":""); b.dataset.id=tool.id;
     b.style.setProperty("--tc",tool.color);
     b.setAttribute("aria-label",txt.title);
     b.innerHTML='<span class="ic">'+ICONS[tool.icon]+'</span><span class="cat-tag">'+esc(t("cats."+tool.cat))+
       '</span><h3>'+esc(txt.title)+'</h3><p>'+esc(txt.desc)+
       '</p><span class="go">'+esc(t("go"))+'</span>';
-    b.addEventListener("click",function(){ selectTool(tool.id,true); });
+    b.addEventListener("click",function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault(); selectTool(tool.id,true); bambuPushTool(tool.id); });
     grid.appendChild(b);
   });
 }
@@ -1585,8 +1586,28 @@ convertBtn.addEventListener("click",async function(){
   }
 });
 
+
+/* ---------- páginas por ferramenta (Portal Bambu) ---------- */
+var BAMBU_TOOL_SLUGS={"word-pdf":"converter-word-para-pdf","pdf-word":"converter-pdf-para-word","img-pdf":"converter-imagem-para-pdf","excel-pdf":"converter-excel-para-pdf","pptx-pdf":"converter-powerpoint-para-pdf","pdf-excel":"converter-pdf-para-excel","pdf-text":"converter-pdf-para-texto","merge":"juntar-pdf","split":"dividir-pdf","organize":"organizar-paginas-pdf","rotate":"girar-pdf","compress-pdf":"comprimir-pdf","watermark":"marca-dagua-pdf","pagenumbers":"numerar-paginas-pdf","sign":"assinar-pdf","pdf-img":"converter-pdf-para-imagem","img-format":"converter-imagem","img-compress":"comprimir-imagem"};
+var BAMBU_SLUG_TOOLS={}; Object.keys(BAMBU_TOOL_SLUGS).forEach(function(k){BAMBU_SLUG_TOOLS[BAMBU_TOOL_SLUGS[k]]=k;});
+function bambuToolFromUrl(){
+  if(window.__BAMBU_INITIAL_TOOL__&&BAMBU_TOOL_SLUGS[window.__BAMBU_INITIAL_TOOL__])return window.__BAMBU_INITIAL_TOOL__;
+  var m=location.pathname.match(/\/pdf\/([^\/]+)\/?$/);
+  return m&&BAMBU_SLUG_TOOLS[m[1]]?BAMBU_SLUG_TOOLS[m[1]]:null;
+}
+function bambuPushTool(id){
+  var slug=BAMBU_TOOL_SLUGS[id]; if(!slug)return;
+  var url="/pdf/"+slug+"/"+location.search;
+  if(location.pathname!==("/pdf/"+slug+"/"))history.pushState({bambuTool:id},"",url);
+  var tool=TOOLS.filter(function(x){return x.id===id;})[0];
+  if(tool)document.title=toolText(tool).title+" online grátis | BambuPDF";
+}
+window.addEventListener("popstate",function(e){
+  var id=(e.state&&e.state.bambuTool)||bambuToolFromUrl()||"word-pdf";
+  selectTool(id,false);
+});
 renderGrid(); renderCats(); window.__bambuApplyLanguage=applyLanguage;
-selectTool("word-pdf",false);
+selectTool(bambuToolFromUrl()||"word-pdf",false);
 </script>
 </body>
 </html>
