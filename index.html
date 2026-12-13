@@ -37,6 +37,12 @@ button{cursor:pointer}
 .logo .mark{width:42px;height:42px;border-radius:12px;background:#1e7d46;color:#fff;display:grid;place-items:center;flex:none}
 .logo em{font-style:normal;color:var(--accent)}
 .topbar .tag{color:var(--muted);font-size:.9rem;font-weight:700}
+.top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lang-switch{display:inline-flex;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.lang-switch button{border:none;background:transparent;color:var(--muted);font-weight:800;font-size:.85rem;
+  padding:7px 13px;border-radius:999px;min-height:36px;line-height:1}
+.lang-switch button:hover{color:var(--ink)}
+.lang-switch button.active{background:var(--navy);color:var(--bg)}
 .hero{padding:30px 0 8px;text-align:center}
 .badge{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
   border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:700;color:var(--muted)}
@@ -164,30 +170,30 @@ footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.88rem}
 <div class="wrap">
 
   <div class="topbar">
-    <a class="logo" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="BambuPDF — início">
+    <a class="logo" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" data-i18n-aria="logoHome" aria-label="BambuPDF — início">
       <span class="mark"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M9 21V4"/><path d="M9 9h6M9 15h6"/><path d="M15 21V8"/><path d="M9 4c2.5-1.8 5.5-1.6 7.5.5C14.5 6.2 11.5 6 9 4Z" fill="currentColor" stroke="none"/></svg></span>
       Bambu<em>PDF</em>
     </a>
-    <span class="tag">Ferramentas de PDF, Word e imagem — grátis e sem cadastro</span>
+    <div class="top-actions"><span class="tag" data-i18n="tagline">Ferramentas de PDF, Word e imagem — grátis e sem cadastro</span><div class="lang-switch" id="langSwitch" role="group" data-i18n-aria="langLabel" aria-label="Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div></div>
   </div>
 
   <header class="hero">
-    <span class="badge"><span class="dot"></span> 100% no seu navegador — nenhum arquivo é enviado para servidor</span>
-    <h1>Todas as ferramentas de <span class="hl">PDF, Word e imagem</span> num lugar só</h1>
-    <p>Converter, juntar, dividir, girar, assinar, numerar, comprimir e muito mais. Escolha a ferramenta, arraste o arquivo e baixe — sem cadastro e sem instalar nada.</p>
+    <span class="badge"><span class="dot"></span><span data-i18n="badge">100% no seu navegador — nenhum arquivo é enviado para servidor</span></span>
+    <h1 data-i18n-html="heroTitle">Todas as ferramentas de <span class="hl">PDF, Word e imagem</span> num lugar só</h1>
+    <p data-i18n="heroText">Converter, juntar, dividir, girar, assinar, numerar, comprimir e muito mais. Escolha a ferramenta, arraste o arquivo e baixe — sem cadastro e sem instalar nada.</p>
     <div class="chips">
-      <span class="chip">18 ferramentas</span><span class="chip">Grátis</span>
-      <span class="chip">Sem cadastro</span><span class="chip">Funciona no celular</span>
+      <span class="chip" data-i18n="chipTools">18 ferramentas</span><span class="chip" data-i18n="chipFree">Grátis</span>
+      <span class="chip" data-i18n="chipNoSignup">Sem cadastro</span><span class="chip" data-i18n="chipMobile">Funciona no celular</span>
     </div>
     <div class="search">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search" type="search" placeholder="Buscar ferramenta… ex.: juntar, imagem, word" aria-label="Buscar ferramenta">
+      <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchLabel" placeholder="Buscar ferramenta… ex.: juntar, imagem, word" aria-label="Buscar ferramenta">
     </div>
   </header>
 
-  <nav class="cats" id="cats" aria-label="Categorias de ferramentas"></nav>
-  <nav class="grid" id="grid" aria-label="Ferramentas de conversão"></nav>
-  <p class="no-results" id="noResults">Nenhuma ferramenta encontrada com esse termo.</p>
+  <nav class="cats" id="cats" data-i18n-aria="catsLabel" aria-label="Categorias de ferramentas"></nav>
+  <nav class="grid" id="grid" data-i18n-aria="gridLabel" aria-label="Ferramentas de conversão"></nav>
+  <p class="no-results" id="noResults" data-i18n="noResults">Nenhuma ferramenta encontrada com esse termo.</p>
 
   <section class="workspace" id="workspace" aria-live="polite">
     <div class="ws-head">
@@ -206,43 +212,148 @@ footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.88rem}
     <ul class="files" id="fileList"></ul>
     <div class="options" id="options"></div>
 
-    <div class="preview" id="preview"><h3>Pré-visualização do documento</h3><div class="sheet" id="previewSheet"></div></div>
+    <div class="preview" id="preview"><h3 data-i18n="previewTitle">Pré-visualização do documento</h3><div class="sheet" id="previewSheet"></div></div>
 
     <div class="actions">
       <button class="btn btn-primary" id="convertBtn" type="button" disabled>Converter</button>
-      <button class="btn btn-ghost" id="clearBtn" type="button" hidden>Limpar tudo</button>
+      <button class="btn btn-ghost" id="clearBtn" type="button" hidden data-i18n="clearAll">Limpar tudo</button>
     </div>
     <div class="status" id="status" role="status"></div>
     <div class="results" id="results"></div>
   </section>
 
-  <section class="steps" aria-label="Como funciona">
-    <div class="step"><div class="n">1</div><h3>Escolha a ferramenta</h3><p>Word para PDF, PDF para Word, imagem para PDF e mais — tudo numa grade só.</p></div>
-    <div class="step"><div class="n">2</div><h3>Solte o arquivo</h3><p>Arraste para a área pontilhada ou toque em “Selecionar arquivo”. Dá para enviar vários de uma vez nas ferramentas que aceitam.</p></div>
-    <div class="step"><div class="n">3</div><h3>Converta e baixe</h3><p>A conversão acontece no seu aparelho. O resultado aparece logo abaixo, pronto para baixar.</p></div>
+  <section class="steps" data-i18n-aria="stepsLabel" aria-label="Como funciona">
+    <div class="step"><div class="n">1</div><h3 data-i18n="step1Title">Escolha a ferramenta</h3><p data-i18n="step1Text">Word para PDF, PDF para Word, imagem para PDF e mais — tudo numa grade só.</p></div>
+    <div class="step"><div class="n">2</div><h3 data-i18n="step2Title">Solte o arquivo</h3><p data-i18n="step2Text">Arraste para a área pontilhada ou toque em “Selecionar arquivo”. Dá para enviar vários de uma vez nas ferramentas que aceitam.</p></div>
+    <div class="step"><div class="n">3</div><h3 data-i18n="step3Title">Converta e baixe</h3><p data-i18n="step3Text">A conversão acontece no seu aparelho. O resultado aparece logo abaixo, pronto para baixar.</p></div>
   </section>
 
   <section class="faq">
-    <h2>Perguntas frequentes</h2>
-    <details><summary>Meus arquivos são enviados para algum servidor?</summary>
-      <p>Não. No BambuPDF, toda a conversão roda dentro do seu navegador, usando bibliotecas JavaScript carregadas na página. Seus documentos não saem do aparelho — pode até desligar a internet depois que a página carregar.</p></details>
-    <details><summary>Word para PDF mantém a formatação?</summary>
-      <p>Textos, títulos, negrito, itálico, listas, tabelas e imagens do .docx são preservados na maior parte dos casos. Fontes muito específicas, caixas de texto flutuantes e efeitos avançados do Word podem sair diferentes. Arquivos .doc antigos não são aceitos — salve como .docx no Word antes.</p></details>
-    <details><summary>PDF para Word fica editável de verdade?</summary>
-      <p>Sim: o texto do PDF é extraído e montado num .docx editável, página por página, com títulos detectados pelo tamanho da fonte. O layout exato (colunas, posições, imagens) não é reproduzido. PDFs escaneados, que são só imagem, não têm texto para extrair e vão gerar erro — nesses casos seria preciso OCR.</p></details>
-    <details><summary>Qual o tamanho máximo de arquivo?</summary>
-      <p>Não há limite imposto pela página, mas como tudo roda no seu aparelho, arquivos muito grandes (acima de uns 50 MB) podem demorar ou travar em celulares mais simples. Se travar, tente de novo com menos arquivos por vez.</p></details>
-    <details><summary>Comprimir PDF mantém o texto selecionável?</summary>
-      <p>Não. A compressão do BambuPDF recomprime cada página como imagem, então o texto deixa de ser selecionável e pesquisável. Funciona bem para PDFs escaneados ou cheios de fotos; em PDFs só de texto o arquivo pode até crescer — a ferramenta avisa comparando os tamanhos.</p></details>
-    <details><summary>E PowerPoint, Excel e OCR?</summary>
-      <p>PowerPoint para PDF extrai o texto e as imagens de cada slide (sem reproduzir layout e animações). Excel/CSV para PDF monta a tabela da planilha, e PDF para Excel separa o texto em colunas pelos espaços — tabelas complexas podem precisar de ajuste. OCR (reconhecer texto em PDF escaneado) não está incluído: PDF só de imagem não gera Word, Excel nem texto aqui.</p></details>
-    <details><summary>Posso juntar vários PDFs num só?</summary>
-      <p>Pode: use “Juntar PDFs”, selecione os arquivos na ordem desejada (a ordem da lista é a ordem final) e baixe o PDF único. Para o caminho inverso, “Dividir PDF” extrai páginas ou separa todas.</p></details>
+    <h2 data-i18n="faqTitle">Perguntas frequentes</h2>
+    <details><summary data-i18n="faq1q">Meus arquivos são enviados para algum servidor?</summary>
+      <p data-i18n="faq1a">Não. No BambuPDF, toda a conversão roda dentro do seu navegador, usando bibliotecas JavaScript carregadas na página. Seus documentos não saem do aparelho — pode até desligar a internet depois que a página carregar.</p></details>
+    <details><summary data-i18n="faq2q">Word para PDF mantém a formatação?</summary>
+      <p data-i18n="faq2a">Textos, títulos, negrito, itálico, listas, tabelas e imagens do .docx são preservados na maior parte dos casos. Fontes muito específicas, caixas de texto flutuantes e efeitos avançados do Word podem sair diferentes. Arquivos .doc antigos não são aceitos — salve como .docx no Word antes.</p></details>
+    <details><summary data-i18n="faq3q">PDF para Word fica editável de verdade?</summary>
+      <p data-i18n="faq3a">Sim: o texto do PDF é extraído e montado num .docx editável, página por página, com títulos detectados pelo tamanho da fonte. O layout exato (colunas, posições, imagens) não é reproduzido. PDFs escaneados, que são só imagem, não têm texto para extrair e vão gerar erro — nesses casos seria preciso OCR.</p></details>
+    <details><summary data-i18n="faq4q">Qual o tamanho máximo de arquivo?</summary>
+      <p data-i18n="faq4a">Não há limite imposto pela página, mas como tudo roda no seu aparelho, arquivos muito grandes (acima de uns 50 MB) podem demorar ou travar em celulares mais simples. Se travar, tente de novo com menos arquivos por vez.</p></details>
+    <details><summary data-i18n="faq5q">Comprimir PDF mantém o texto selecionável?</summary>
+      <p data-i18n="faq5a">Não. A compressão do BambuPDF recomprime cada página como imagem, então o texto deixa de ser selecionável e pesquisável. Funciona bem para PDFs escaneados ou cheios de fotos; em PDFs só de texto o arquivo pode até crescer — a ferramenta avisa comparando os tamanhos.</p></details>
+    <details><summary data-i18n="faq6q">E PowerPoint, Excel e OCR?</summary>
+      <p data-i18n="faq6a">PowerPoint para PDF extrai o texto e as imagens de cada slide (sem reproduzir layout e animações). Excel/CSV para PDF monta a tabela da planilha, e PDF para Excel separa o texto em colunas pelos espaços — tabelas complexas podem precisar de ajuste. OCR (reconhecer texto em PDF escaneado) não está incluído: PDF só de imagem não gera Word, Excel nem texto aqui.</p></details>
+    <details><summary data-i18n="faq7q">Posso juntar vários PDFs num só?</summary>
+      <p data-i18n="faq7a">Pode: use “Juntar PDFs”, selecione os arquivos na ordem desejada (a ordem da lista é a ordem final) e baixe o PDF único. Para o caminho inverso, “Dividir PDF” extrai páginas ou separa todas.</p></details>
   </section>
 
-  <footer><b>BambuPDF</b> — converter, organizar e editar arquivos rápido, direto do navegador. Nenhum arquivo sai do seu aparelho.</footer>
+  <footer data-i18n-html="footer"><b>BambuPDF</b> — converter, organizar e editar arquivos rápido, direto do navegador. Nenhum arquivo sai do seu aparelho.</footer>
 </div>
 
+<script>
+"use strict";
+/* ---------- i18n: pt / en / es, detectado do navegador ---------- */
+var I18N = {"pt":{"metaTitle":"BambuPDF — Converter, juntar, dividir e editar PDF online","metaDesc":"BambuPDF: Word para PDF, PDF para Word, imagem para PDF, juntar, dividir, girar, assinar e comprimir arquivos direto no navegador, sem enviar nada para servidor.","logoHome":"BambuPDF — início","langLabel":"Idioma","tagline":"Ferramentas de PDF, Word e imagem — grátis e sem cadastro","badge":"100% no seu navegador — nenhum arquivo é enviado para servidor","heroTitle":"Todas as ferramentas de <span class=\"hl\">PDF, Word e imagem</span> num lugar só","heroText":"Converter, juntar, dividir, girar, assinar, numerar, comprimir e muito mais. Escolha a ferramenta, arraste o arquivo e baixe — sem cadastro e sem instalar nada.","chipTools":"18 ferramentas","chipFree":"Grátis","chipNoSignup":"Sem cadastro","chipMobile":"Funciona no celular","searchPlaceholder":"Buscar ferramenta… ex.: juntar, imagem, word","searchLabel":"Buscar ferramenta","catsLabel":"Categorias de ferramentas","gridLabel":"Ferramentas de conversão","noResults":"Nenhuma ferramenta encontrada com esse termo.","dropBigSingle":"Arraste e solte o arquivo aqui","dropBigMultiple":"Arraste e solte os arquivos aqui","dropSmall":"{hint} — ou selecione do aparelho. Nada sai daqui.","pickSingle":"Selecionar arquivo","pickMultiple":"Selecionar arquivos","previewTitle":"Pré-visualização do documento","convert":"Converter","convertCount":"Converter ({n} arquivos)","clearAll":"Limpar tudo","go":"Usar ferramenta →","cats":{"all":"Todas","convert":"Converter","organize":"Organizar PDF","edit":"Editar PDF","image":"Imagem"},"tools":{"word-pdf":{"title":"Word para PDF","desc":"Transforme documentos .docx em PDF, com pré-visualização antes de converter.","hint":"Arquivo .docx do Word (um por vez)","keywords":"word docx documento texto"},"pdf-word":{"title":"PDF para Word","desc":"Extraia o texto do PDF para um .docx editável, página por página.","hint":"Arquivo PDF com texto selecionável","keywords":"pdf word docx editar texto"},"img-pdf":{"title":"Imagem para PDF","desc":"Junte JPG, PNG ou WebP num PDF — uma imagem por página, na ordem que você escolher.","hint":"Imagens JPG, PNG, WebP, GIF ou BMP (várias de uma vez)","keywords":"imagem jpg png foto picture"},"excel-pdf":{"title":"Excel / CSV para PDF","desc":"Planilhas .xlsx, .xls e .csv viram PDF em tabela, aba por aba.","hint":"Planilha .xlsx, .xls ou .csv","keywords":"excel planilha xlsx csv tabela"},"pptx-pdf":{"title":"PowerPoint para PDF","desc":"Extrai o texto e as imagens de cada slide .pptx para um PDF de leitura. O layout original não é reproduzido.","hint":"Apresentação .pptx","keywords":"powerpoint pptx slides apresentacao"},"pdf-excel":{"title":"PDF para Excel","desc":"Extrai o texto do PDF para uma planilha .xlsx, separando colunas pelos espaços. Tabelas complexas podem precisar de ajuste.","hint":"Arquivo PDF com texto selecionável","keywords":"pdf excel xlsx planilha tabela"},"pdf-text":{"title":"PDF para texto","desc":"Extraia todo o texto do PDF num arquivo .txt simples.","hint":"Arquivo PDF com texto selecionável","keywords":"pdf texto txt extrair"},"merge":{"title":"Juntar PDFs","desc":"Combine vários PDFs num arquivo só, na ordem da lista.","hint":"Dois ou mais arquivos PDF","keywords":"juntar unir mesclar merge combinar"},"split":{"title":"Dividir PDF","desc":"Extraia um intervalo de páginas ou separe cada página num PDF próprio.","hint":"Um arquivo PDF","keywords":"dividir separar extrair paginas cortar"},"organize":{"title":"Organizar páginas","desc":"Reordene as páginas na ordem que quiser ou remova as páginas indicadas.","hint":"Um arquivo PDF","keywords":"organizar reordenar remover apagar paginas ordem"},"rotate":{"title":"Girar PDF","desc":"Gire todas as páginas ou só as indicadas em 90°, 180° ou 270°.","hint":"Um arquivo PDF","keywords":"girar rotacionar virar pagina deitada"},"compress-pdf":{"title":"Comprimir PDF","desc":"Reduz o tamanho recomprimindo as páginas como imagem. Atenção: o texto deixa de ser selecionável.","hint":"Um arquivo PDF","keywords":"comprimir reduzir tamanho leve otimizar"},"watermark":{"title":"Marca d'água","desc":"Carimbe um texto diagonal (ex.: CONFIDENCIAL) em todas as páginas.","hint":"Um arquivo PDF","keywords":"marca dagua carimbo confidencial watermark"},"pagenumbers":{"title":"Numerar páginas","desc":"Adicione números de página no rodapé ou no topo, no formato que preferir.","hint":"Um arquivo PDF","keywords":"numerar numero paginas rodape"},"sign":{"title":"Assinar PDF","desc":"Desenhe sua assinatura com o dedo ou o mouse e aplique na página escolhida.","hint":"Um arquivo PDF","keywords":"assinar assinatura rubrica sign"},"pdf-img":{"title":"PDF para imagem","desc":"Converta cada página do PDF em imagem JPG ou PNG.","hint":"Um arquivo PDF","keywords":"pdf imagem jpg png pagina foto"},"img-format":{"title":"Converter imagem","desc":"Troque o formato da imagem entre JPG, PNG e WebP.","hint":"Imagens JPG, PNG, WebP, GIF ou BMP (várias de uma vez)","keywords":"imagem jpg png webp formato foto"},"img-compress":{"title":"Comprimir / redimensionar imagem","desc":"Reduza o tamanho e as dimensões da imagem, escolhendo largura máxima e qualidade.","hint":"Imagens JPG, PNG, WebP, GIF ou BMP (várias de uma vez)","keywords":"comprimir redimensionar imagem tamanho reduzir foto"}},"stepsLabel":"Como funciona","step1Title":"Escolha a ferramenta","step1Text":"Word para PDF, PDF para Word, imagem para PDF e mais — tudo numa grade só.","step2Title":"Solte o arquivo","step2Text":"Arraste para a área pontilhada ou toque em “Selecionar arquivo”. Dá para enviar vários de uma vez nas ferramentas que aceitam.","step3Title":"Converta e baixe","step3Text":"A conversão acontece no seu aparelho. O resultado aparece logo abaixo, pronto para baixar.","faqTitle":"Perguntas frequentes","faq1q":"Meus arquivos são enviados para algum servidor?","faq1a":"Não. No BambuPDF, toda a conversão roda dentro do seu navegador, usando bibliotecas JavaScript carregadas na página. Seus documentos não saem do aparelho — pode até desligar a internet depois que a página carregar.","faq2q":"Word para PDF mantém a formatação?","faq2a":"Textos, títulos, negrito, itálico, listas, tabelas e imagens do .docx são preservados na maior parte dos casos. Fontes muito específicas, caixas de texto flutuantes e efeitos avançados do Word podem sair diferentes. Arquivos .doc antigos não são aceitos — salve como .docx no Word antes.","faq3q":"PDF para Word fica editável de verdade?","faq3a":"Sim: o texto do PDF é extraído e montado num .docx editável, página por página, com títulos detectados pelo tamanho da fonte. O layout exato (colunas, posições, imagens) não é reproduzido. PDFs escaneados, que são só imagem, não têm texto para extrair e vão gerar erro — nesses casos seria preciso OCR.","faq4q":"Qual o tamanho máximo de arquivo?","faq4a":"Não há limite imposto pela página, mas como tudo roda no seu aparelho, arquivos muito grandes (acima de uns 50 MB) podem demorar ou travar em celulares mais simples. Se travar, tente de novo com menos arquivos por vez.","faq5q":"Comprimir PDF mantém o texto selecionável?","faq5a":"Não. A compressão do BambuPDF recomprime cada página como imagem, então o texto deixa de ser selecionável e pesquisável. Funciona bem para PDFs escaneados ou cheios de fotos; em PDFs só de texto o arquivo pode até crescer — a ferramenta avisa comparando os tamanhos.","faq6q":"E PowerPoint, Excel e OCR?","faq6a":"PowerPoint para PDF extrai o texto e as imagens de cada slide (sem reproduzir layout e animações). Excel/CSV para PDF monta a tabela da planilha, e PDF para Excel separa o texto em colunas pelos espaços — tabelas complexas podem precisar de ajuste. OCR (reconhecer texto em PDF escaneado) não está incluído: PDF só de imagem não gera Word, Excel nem texto aqui.","faq7q":"Posso juntar vários PDFs num só?","faq7a":"Pode: use “Juntar PDFs”, selecione os arquivos na ordem desejada (a ordem da lista é a ordem final) e baixe o PDF único. Para o caminho inverso, “Dividir PDF” extrai páginas ou separa todas.","footer":"<b>BambuPDF</b> — converter, organizar e editar arquivos rápido, direto do navegador. Nenhum arquivo sai do seu aparelho.","opt":{"pageSize":"Tamanho da página","letter":"Carta (Letter)","margin":"Margem","marginNarrow":"Estreita","marginNormal":"Normal","marginWide":"Larga","marginNone":"Sem margem","marginSmall":"Pequena","pageBreaks":"Quebra de página no Word","breaksKeep":"Manter (uma página do PDF = uma do Word)","breaksFlow":"Texto corrido, sem quebras","imageSize":"Tamanho da imagem","orientation":"Orientação","auto":"Automática","portrait":"Retrato (em pé)","landscape":"Paisagem (deitada)","mode":"Modo","splitRange":"Extrair páginas para um PDF","splitEach":"Separar todas as páginas (ZIP)","pagesRangeLabel":"Páginas (ex.: 1-3, 5, 8-10)","imageFormat":"Formato da imagem","resolution":"Resolução","resNormal":"Normal","resHigh":"Alta","resLight":"Leve (arquivo menor)","convertTo":"Converter para","sheetOrientation":"Orientação da página","autoByWidth":"Automática (pela largura da tabela)","rotate":"Girar","clockwise90":"90° (horário)","counterclockwise270":"270° (anti-horário)","pagesOptionalAll":"Páginas (vazio = todas; ex.: 1, 3-5)","allPlaceholder":"Todas","whatToDo":"O que fazer","reorderOpt":"Reordenar (nova ordem das páginas)","removeOpt":"Remover páginas","pagesLabel":"Páginas (ex.: 3, 1, 2, 4)","compressionLevel":"Nível de compressão","levelMedium":"Média (equilíbrio)","levelStrong":"Forte (menor arquivo)","levelLight":"Leve (mais qualidade)","compressWarning":"⚠ As páginas viram imagem: o texto deixa de ser selecionável. Em PDFs só de texto, o arquivo pode até crescer — confira o tamanho no resultado.","watermarkText":"Texto da marca d'água","watermarkDefault":"CONFIDENCIAL","transparency":"Transparência","soft":"Suave","medium":"Média","strong":"Forte","color":"Cor","gray":"Cinza","red":"Vermelho","blue":"Azul","position":"Posição","footerCenter":"Rodapé — centro","footerRight":"Rodapé — direita","footerLeft":"Rodapé — esquerda","topCenter":"Topo — centro","topRight":"Topo — direita","format":"Formato","pageFormat1":"Página 1","pageFormatOf":"Página 1 de 10","startNumber":"Começar do número","drawSignature":"Desenhe sua assinatura","signPadLabel":"Área para desenhar a assinatura","clearSignature":"Limpar assinatura","signPageLabel":"Página (vazio = última)","lastPlaceholder":"Última","positionOnPage":"Posição na página","bottomRight":"Inferior direita","bottomCenter":"Inferior centro","bottomLeft":"Inferior esquerda","size":"Tamanho","sizeMedium":"Médio","sizeSmall":"Pequeno","sizeLarge":"Grande","maxWidth":"Largura máxima","keepOriginal":"Manter original","quality":"Qualidade","qualityGood":"Boa (80%)","qualityMedium":"Média (60%)","qualityLow":"Baixa (40% — menor arquivo)","outputFormat":"Formato de saída","mergeNote":"A ordem da lista acima é a ordem das páginas no PDF final. Remova e adicione de novo para reordenar."},"msg":{"libLoad":"A biblioteca {name} não carregou. Verifique sua conexão e recarregue a página.","fileFallback":"arquivo","genericExt":"arq","removeFile":"Remover {name}","rejected":"Não aceito nesta ferramenta: <b>{names}</b>. Esperado: {hint}.","bigFile":"Arquivo grande ({size}): a conversão roda no seu aparelho e pode demorar.","emptyDoc":"Documento vazio.","ready":"{size} — pronto!","download":"⬇ Baixar","done":"✓ Conversão concluída.","tapDownload":"Toque em <b>Baixar</b> para salvar.","imageGenFail":"Falha ao gerar a imagem.","imageReadFail":"Não consegui ler a imagem {name}.","generatingPdf":"Gerando PDF… página {page}","docxReadFail":"Não consegui ler esse .docx. Ele pode estar corrompido ou protegido por senha.","docEmpty":"O documento parece vazio — nada para converter.","pdfOpenFail":"Não consegui abrir esse PDF. Ele pode estar corrompido ou protegido por senha.","readingPage":"Lendo página {p} de {total}…","pdfNoText":"Não encontrei texto nesse PDF — ele provavelmente é escaneado (só imagem). Para esse caso seria preciso OCR, que esta página não faz.","addingImage":"Adicionando imagem {i} de {total}…","openFileFail":"Não consegui abrir {name}. Pode estar corrompido ou protegido por senha.","merging":"Juntando {i} de {total}: {name}","rangeParseFail":"Não entendi “{part}”. Use algo como 1-3, 5, 8-10.","pageNotExist":"Página {p} não existe — o PDF tem {total} página(s).","rangeEmpty":"Informe quais páginas extrair, ex.: 1-3, 5.","splittingPage":"Separando página {i} de {total}…","convertingPage":"Convertendo página {p} de {total}…","convertingItem":"Convertendo {i} de {total}…","browserNoFormat":"Seu navegador não consegue gerar {format}. Tente PNG ou JPG.","pageHeading":"--- Página {n} ---","spreadsheetReadFail":"Não consegui ler essa planilha. Confira se o arquivo não está corrompido ou protegido por senha.","spreadsheetNoSheets":"A planilha não tem nenhuma aba.","spreadsheetEmpty":"A planilha parece vazia — nada para converter.","pptxOpenFail":"Não consegui abrir esse .pptx. Ele pode estar corrompido.","pptxNoSlides":"Não encontrei slides nesse arquivo .pptx.","readingSlide":"Lendo slide {i} de {total}…","slide":"Slide {n}","slideNoText":"(slide sem texto)","noTextPage":"(sem texto nesta página)","sheetPage":"Página {n}","organizeOrderEmpty":"Informe a nova ordem das páginas, ex.: 3, 1, 2, 4. O PDF tem {total} página(s).","organizeRemoveEmpty":"Informe as páginas para remover, ex.: 2, 5. O PDF tem {total} página(s).","organizeRemoveAll":"Você marcou todas as páginas para remover — sobraria um PDF vazio.","compressingPage":"Comprimindo página {p} de {total}…","compressSize":"Tamanho: {from} → {to}.","compressBigger":"Atenção: o resultado ({result}) ficou maior que o original ({original}) — esse PDF já era leve. Vale manter o original.","watermarkEmpty":"Digite o texto da marca d'água.","startNumberInvalid":"O número inicial precisa ser um número, ex.: 1.","pageLabel":"Página {n}","pageOfLabel":"Página {n} de {total}","signDrawFirst":"Desenhe sua assinatura na área indicada antes de converter.","signPageInvalid":"Página inválida — o PDF tem {total} página(s). Deixe vazio para assinar a última.","compressingItem":"Comprimindo {i} de {total}…","totalSize":"Tamanho total: {from} → {to}.","converting":"Convertendo…","genericError":"Algo deu errado na conversão. Tente outro arquivo."},"notes":{"wordPdf":"Confira a formatação: fontes e efeitos avançados do Word podem sair diferentes.","pdfWord":"O .docx traz o texto editável; o layout exato do PDF não é reproduzido.","pptxPdf":"O PDF traz o texto e as imagens dos slides; o layout e as animações do PowerPoint não são reproduzidos.","pdfExcel":"Confira as colunas: tabelas complexas podem precisar de ajuste na planilha.","compressPdf":"Lembrete: as páginas viraram imagem e o texto não é mais selecionável.","sign":"Assinatura aplicada. Confira a posição antes de enviar o documento."},"out":{"images":"imagens","merged":"pdfs-juntados","page":"pagina","pages":"paginas","rotated":"girado","reordered":"reordenado","withoutPages":"sem-paginas","compressedPdf":"comprimido","watermarked":"marca-dagua","numbered":"numerado","signed":"assinado","compressedImg":"comprimida"}},"en":{"metaTitle":"BambuPDF — Convert, merge, split and edit PDFs online","metaDesc":"BambuPDF: Word to PDF, PDF to Word, image to PDF, merge, split, rotate, sign and compress files right in your browser, without uploading anything to a server.","logoHome":"BambuPDF — home","langLabel":"Language","tagline":"PDF, Word and image tools — free, no sign-up","badge":"100% in your browser — no file is uploaded to a server","heroTitle":"All your <span class=\"hl\">PDF, Word and image</span> tools in one place","heroText":"Convert, merge, split, rotate, sign, number, compress and much more. Pick a tool, drop your file and download — no sign-up and nothing to install.","chipTools":"18 tools","chipFree":"Free","chipNoSignup":"No sign-up","chipMobile":"Works on your phone","searchPlaceholder":"Search tools… e.g. merge, image, word","searchLabel":"Search tools","catsLabel":"Tool categories","gridLabel":"Conversion tools","noResults":"No tools found for that term.","dropBigSingle":"Drag and drop your file here","dropBigMultiple":"Drag and drop your files here","dropSmall":"{hint} — or select it from your device. Nothing leaves here.","pickSingle":"Select file","pickMultiple":"Select files","previewTitle":"Document preview","convert":"Convert","convertCount":"Convert ({n} files)","clearAll":"Clear all","go":"Use tool →","cats":{"all":"All","convert":"Convert","organize":"Organize PDF","edit":"Edit PDF","image":"Image"},"tools":{"word-pdf":{"title":"Word to PDF","desc":"Convert .docx documents to PDF, with a preview before converting.","hint":"Word .docx file (one at a time)","keywords":"word docx document text convert"},"pdf-word":{"title":"PDF to Word","desc":"Extract the text from a PDF into an editable .docx, page by page.","hint":"PDF file with selectable text","keywords":"pdf word docx edit text"},"img-pdf":{"title":"Image to PDF","desc":"Combine JPG, PNG or WebP images into a PDF — one image per page, in the order you choose.","hint":"JPG, PNG, WebP, GIF or BMP images (several at once)","keywords":"image jpg png photo picture"},"excel-pdf":{"title":"Excel / CSV to PDF","desc":".xlsx, .xls and .csv spreadsheets become a PDF table, sheet by sheet.","hint":".xlsx, .xls or .csv spreadsheet","keywords":"excel spreadsheet xlsx csv table"},"pptx-pdf":{"title":"PowerPoint to PDF","desc":"Extracts the text and images from each .pptx slide into a readable PDF. The original layout is not reproduced.","hint":".pptx presentation","keywords":"powerpoint pptx slides presentation"},"pdf-excel":{"title":"PDF to Excel","desc":"Extracts PDF text into an .xlsx spreadsheet, splitting columns by spacing. Complex tables may need adjusting.","hint":"PDF file with selectable text","keywords":"pdf excel xlsx spreadsheet table"},"pdf-text":{"title":"PDF to text","desc":"Extract all the text from a PDF into a plain .txt file.","hint":"PDF file with selectable text","keywords":"pdf text txt extract"},"merge":{"title":"Merge PDFs","desc":"Combine several PDFs into a single file, in list order.","hint":"Two or more PDF files","keywords":"merge join combine pdfs"},"split":{"title":"Split PDF","desc":"Extract a page range or separate each page into its own PDF.","hint":"One PDF file","keywords":"split separate extract pages cut"},"organize":{"title":"Organize pages","desc":"Reorder pages however you like or remove the pages you specify.","hint":"One PDF file","keywords":"organize reorder remove delete pages order"},"rotate":{"title":"Rotate PDF","desc":"Rotate all pages, or only the ones you specify, by 90°, 180° or 270°.","hint":"One PDF file","keywords":"rotate turn sideways page"},"compress-pdf":{"title":"Compress PDF","desc":"Reduces the size by recompressing pages as images. Note: the text will no longer be selectable.","hint":"One PDF file","keywords":"compress reduce size optimize shrink"},"watermark":{"title":"Watermark","desc":"Stamp diagonal text (e.g. CONFIDENTIAL) on every page.","hint":"One PDF file","keywords":"watermark stamp confidential"},"pagenumbers":{"title":"Page numbers","desc":"Add page numbers in the footer or header, in the format you prefer.","hint":"One PDF file","keywords":"number page numbers footer"},"sign":{"title":"Sign PDF","desc":"Draw your signature with your finger or mouse and apply it to the page you choose.","hint":"One PDF file","keywords":"sign signature"},"pdf-img":{"title":"PDF to image","desc":"Convert each PDF page into a JPG or PNG image.","hint":"One PDF file","keywords":"pdf image jpg png page photo"},"img-format":{"title":"Convert image","desc":"Change the image format between JPG, PNG and WebP.","hint":"JPG, PNG, WebP, GIF or BMP images (several at once)","keywords":"image jpg png webp format photo"},"img-compress":{"title":"Compress / resize image","desc":"Reduce the image size and dimensions, choosing maximum width and quality.","hint":"JPG, PNG, WebP, GIF or BMP images (several at once)","keywords":"compress resize image size reduce photo"}},"stepsLabel":"How it works","step1Title":"Pick a tool","step1Text":"Word to PDF, PDF to Word, image to PDF and more — all in one grid.","step2Title":"Drop your file","step2Text":"Drag it onto the dashed area or tap “Select file”. Tools that support it accept several files at once.","step3Title":"Convert and download","step3Text":"The conversion happens on your device. The result appears right below, ready to download.","faqTitle":"Frequently asked questions","faq1q":"Are my files uploaded to a server?","faq1a":"No. With BambuPDF, every conversion runs inside your browser, using JavaScript libraries loaded on the page. Your documents never leave your device — you can even turn off the internet after the page loads.","faq2q":"Does Word to PDF keep the formatting?","faq2a":"Text, headings, bold, italics, lists, tables and images from the .docx are preserved in most cases. Very specific fonts, floating text boxes and advanced Word effects may come out differently. Old .doc files are not accepted — save as .docx in Word first.","faq3q":"Is PDF to Word really editable?","faq3a":"Yes: the PDF text is extracted and assembled into an editable .docx, page by page, with headings detected by font size. The exact layout (columns, positions, images) is not reproduced. Scanned PDFs, which are just images, have no text to extract and will produce an error — those would need OCR.","faq4q":"What is the maximum file size?","faq4a":"There is no limit imposed by the page, but since everything runs on your device, very large files (over about 50 MB) may take a while or freeze on simpler phones. If it freezes, try again with fewer files at a time.","faq5q":"Does compressing a PDF keep the text selectable?","faq5a":"No. BambuPDF compression recompresses each page as an image, so the text is no longer selectable or searchable. It works well for scanned PDFs or PDFs full of photos; for text-only PDFs the file may even grow — the tool warns you by comparing the sizes.","faq6q":"What about PowerPoint, Excel and OCR?","faq6a":"PowerPoint to PDF extracts the text and images from each slide (without reproducing layout and animations). Excel/CSV to PDF builds the spreadsheet table, and PDF to Excel splits the text into columns by spacing — complex tables may need adjusting. OCR (recognizing text in a scanned PDF) is not included: an image-only PDF will not produce Word, Excel or text here.","faq7q":"Can I merge several PDFs into one?","faq7a":"Yes: use “Merge PDFs”, select the files in the order you want (the list order is the final order) and download the single PDF. For the reverse, “Split PDF” extracts pages or separates them all.","footer":"<b>BambuPDF</b> — convert, organize and edit files quickly, right from your browser. No file ever leaves your device.","opt":{"pageSize":"Page size","letter":"Letter","margin":"Margin","marginNarrow":"Narrow","marginNormal":"Normal","marginWide":"Wide","marginNone":"No margin","marginSmall":"Small","pageBreaks":"Page breaks in Word","breaksKeep":"Keep (one PDF page = one Word page)","breaksFlow":"Flowing text, no breaks","imageSize":"Image size","orientation":"Orientation","auto":"Automatic","portrait":"Portrait (upright)","landscape":"Landscape (sideways)","mode":"Mode","splitRange":"Extract pages into one PDF","splitEach":"Separate every page (ZIP)","pagesRangeLabel":"Pages (e.g. 1-3, 5, 8-10)","imageFormat":"Image format","resolution":"Resolution","resNormal":"Normal","resHigh":"High","resLight":"Light (smaller file)","convertTo":"Convert to","sheetOrientation":"Page orientation","autoByWidth":"Automatic (based on table width)","rotate":"Rotate","clockwise90":"90° (clockwise)","counterclockwise270":"270° (counterclockwise)","pagesOptionalAll":"Pages (empty = all; e.g. 1, 3-5)","allPlaceholder":"All","whatToDo":"What to do","reorderOpt":"Reorder (new page order)","removeOpt":"Remove pages","pagesLabel":"Pages (e.g. 3, 1, 2, 4)","compressionLevel":"Compression level","levelMedium":"Medium (balanced)","levelStrong":"Strong (smaller file)","levelLight":"Light (more quality)","compressWarning":"⚠ Pages become images: the text will no longer be selectable. For text-only PDFs, the file may even grow — check the size in the result.","watermarkText":"Watermark text","watermarkDefault":"CONFIDENTIAL","transparency":"Transparency","soft":"Soft","medium":"Medium","strong":"Strong","color":"Color","gray":"Gray","red":"Red","blue":"Blue","position":"Position","footerCenter":"Footer — center","footerRight":"Footer — right","footerLeft":"Footer — left","topCenter":"Top — center","topRight":"Top — right","format":"Format","pageFormat1":"Page 1","pageFormatOf":"Page 1 of 10","startNumber":"Start from number","drawSignature":"Draw your signature","signPadLabel":"Area to draw your signature","clearSignature":"Clear signature","signPageLabel":"Page (empty = last)","lastPlaceholder":"Last","positionOnPage":"Position on the page","bottomRight":"Bottom right","bottomCenter":"Bottom center","bottomLeft":"Bottom left","size":"Size","sizeMedium":"Medium","sizeSmall":"Small","sizeLarge":"Large","maxWidth":"Maximum width","keepOriginal":"Keep original","quality":"Quality","qualityGood":"Good (80%)","qualityMedium":"Medium (60%)","qualityLow":"Low (40% — smaller file)","outputFormat":"Output format","mergeNote":"The list order above is the page order in the final PDF. Remove and add again to reorder."},"msg":{"libLoad":"The {name} library didn't load. Check your connection and reload the page.","fileFallback":"file","genericExt":"file","removeFile":"Remove {name}","rejected":"Not accepted in this tool: <b>{names}</b>. Expected: {hint}.","bigFile":"Large file ({size}): the conversion runs on your device and may take a while.","emptyDoc":"Empty document.","ready":"{size} — ready!","download":"⬇ Download","done":"✓ Conversion complete.","tapDownload":"Tap <b>Download</b> to save.","imageGenFail":"Failed to generate the image.","imageReadFail":"Couldn't read the image {name}.","generatingPdf":"Generating PDF… page {page}","docxReadFail":"Couldn't read that .docx. It may be corrupted or password-protected.","docEmpty":"The document looks empty — nothing to convert.","pdfOpenFail":"Couldn't open that PDF. It may be corrupted or password-protected.","readingPage":"Reading page {p} of {total}…","pdfNoText":"No text found in that PDF — it is probably scanned (image only). That would need OCR, which this page doesn't do.","addingImage":"Adding image {i} of {total}…","openFileFail":"Couldn't open {name}. It may be corrupted or password-protected.","merging":"Merging {i} of {total}: {name}","rangeParseFail":"I didn't understand “{part}”. Use something like 1-3, 5, 8-10.","pageNotExist":"Page {p} doesn't exist — the PDF has {total} page(s).","rangeEmpty":"Tell me which pages to extract, e.g. 1-3, 5.","splittingPage":"Separating page {i} of {total}…","convertingPage":"Converting page {p} of {total}…","convertingItem":"Converting {i} of {total}…","browserNoFormat":"Your browser can't generate {format}. Try PNG or JPG.","pageHeading":"--- Page {n} ---","spreadsheetReadFail":"Couldn't read that spreadsheet. Check that the file isn't corrupted or password-protected.","spreadsheetNoSheets":"The spreadsheet has no sheets.","spreadsheetEmpty":"The spreadsheet looks empty — nothing to convert.","pptxOpenFail":"Couldn't open that .pptx. It may be corrupted.","pptxNoSlides":"No slides found in that .pptx file.","readingSlide":"Reading slide {i} of {total}…","slide":"Slide {n}","slideNoText":"(slide with no text)","noTextPage":"(no text on this page)","sheetPage":"Page {n}","organizeOrderEmpty":"Enter the new page order, e.g. 3, 1, 2, 4. The PDF has {total} page(s).","organizeRemoveEmpty":"Enter the pages to remove, e.g. 2, 5. The PDF has {total} page(s).","organizeRemoveAll":"You marked every page for removal — that would leave an empty PDF.","compressingPage":"Compressing page {p} of {total}…","compressSize":"Size: {from} → {to}.","compressBigger":"Heads up: the result ({result}) is larger than the original ({original}) — that PDF was already light. Keep the original.","watermarkEmpty":"Type the watermark text.","startNumberInvalid":"The starting number must be a number, e.g. 1.","pageLabel":"Page {n}","pageOfLabel":"Page {n} of {total}","signDrawFirst":"Draw your signature in the area shown before converting.","signPageInvalid":"Invalid page — the PDF has {total} page(s). Leave it empty to sign the last one.","compressingItem":"Compressing {i} of {total}…","totalSize":"Total size: {from} → {to}.","converting":"Converting…","genericError":"Something went wrong with the conversion. Try another file."},"notes":{"wordPdf":"Check the formatting: advanced Word fonts and effects may come out differently.","pdfWord":"The .docx contains the editable text; the exact PDF layout is not reproduced.","pptxPdf":"The PDF contains the slide text and images; the PowerPoint layout and animations are not reproduced.","pdfExcel":"Check the columns: complex tables may need adjusting in the spreadsheet.","compressPdf":"Reminder: the pages became images and the text is no longer selectable.","sign":"Signature applied. Check the position before sending the document."},"out":{"images":"images","merged":"merged-pdfs","page":"page","pages":"pages","rotated":"rotated","reordered":"reordered","withoutPages":"pages-removed","compressedPdf":"compressed","watermarked":"watermarked","numbered":"numbered","signed":"signed","compressedImg":"compressed"}},"es":{"metaTitle":"BambuPDF — Convertir, unir, dividir y editar PDF en línea","metaDesc":"BambuPDF: Word a PDF, PDF a Word, imagen a PDF, unir, dividir, girar, firmar y comprimir archivos directamente en tu navegador, sin enviar nada a un servidor.","logoHome":"BambuPDF — inicio","langLabel":"Idioma","tagline":"Herramientas de PDF, Word e imagen — gratis y sin registro","badge":"100% en tu navegador — ningún archivo se envía a un servidor","heroTitle":"Todas las herramientas de <span class=\"hl\">PDF, Word e imagen</span> en un solo lugar","heroText":"Convertir, unir, dividir, girar, firmar, numerar, comprimir y mucho más. Elige la herramienta, arrastra el archivo y descárgalo: sin registro y sin instalar nada.","chipTools":"18 herramientas","chipFree":"Gratis","chipNoSignup":"Sin registro","chipMobile":"Funciona en el móvil","searchPlaceholder":"Buscar herramienta… ej.: unir, imagen, word","searchLabel":"Buscar herramienta","catsLabel":"Categorías de herramientas","gridLabel":"Herramientas de conversión","noResults":"No se encontró ninguna herramienta con ese término.","dropBigSingle":"Arrastra y suelta el archivo aquí","dropBigMultiple":"Arrastra y suelta los archivos aquí","dropSmall":"{hint} — o selecciónalo desde tu dispositivo. Nada sale de aquí.","pickSingle":"Seleccionar archivo","pickMultiple":"Seleccionar archivos","previewTitle":"Vista previa del documento","convert":"Convertir","convertCount":"Convertir ({n} archivos)","clearAll":"Borrar todo","go":"Usar herramienta →","cats":{"all":"Todas","convert":"Convertir","organize":"Organizar PDF","edit":"Editar PDF","image":"Imagen"},"tools":{"word-pdf":{"title":"Word a PDF","desc":"Convierte documentos .docx a PDF, con vista previa antes de convertir.","hint":"Archivo .docx de Word (uno por vez)","keywords":"word docx documento texto convertir"},"pdf-word":{"title":"PDF a Word","desc":"Extrae el texto del PDF a un .docx editable, página por página.","hint":"Archivo PDF con texto seleccionable","keywords":"pdf word docx editar texto"},"img-pdf":{"title":"Imagen a PDF","desc":"Une imágenes JPG, PNG o WebP en un PDF: una imagen por página, en el orden que elijas.","hint":"Imágenes JPG, PNG, WebP, GIF o BMP (varias a la vez)","keywords":"imagen jpg png foto"},"excel-pdf":{"title":"Excel / CSV a PDF","desc":"Las hojas .xlsx, .xls y .csv se convierten en un PDF en tabla, hoja por hoja.","hint":"Hoja de cálculo .xlsx, .xls o .csv","keywords":"excel hoja calculo xlsx csv tabla"},"pptx-pdf":{"title":"PowerPoint a PDF","desc":"Extrae el texto y las imágenes de cada diapositiva .pptx a un PDF de lectura. El diseño original no se reproduce.","hint":"Presentación .pptx","keywords":"powerpoint pptx diapositivas presentacion"},"pdf-excel":{"title":"PDF a Excel","desc":"Extrae el texto del PDF a una hoja .xlsx, separando las columnas por los espacios. Las tablas complejas pueden necesitar ajustes.","hint":"Archivo PDF con texto seleccionable","keywords":"pdf excel xlsx hoja tabla"},"pdf-text":{"title":"PDF a texto","desc":"Extrae todo el texto del PDF a un archivo .txt simple.","hint":"Archivo PDF con texto seleccionable","keywords":"pdf texto txt extraer"},"merge":{"title":"Unir PDFs","desc":"Combina varios PDFs en un solo archivo, en el orden de la lista.","hint":"Dos o más archivos PDF","keywords":"unir juntar combinar fusionar pdfs"},"split":{"title":"Dividir PDF","desc":"Extrae un rango de páginas o separa cada página en un PDF propio.","hint":"Un archivo PDF","keywords":"dividir separar extraer paginas cortar"},"organize":{"title":"Organizar páginas","desc":"Reordena las páginas como quieras o elimina las páginas indicadas.","hint":"Un archivo PDF","keywords":"organizar reordenar eliminar borrar paginas orden"},"rotate":{"title":"Girar PDF","desc":"Gira todas las páginas, o solo las indicadas, 90°, 180° o 270°.","hint":"Un archivo PDF","keywords":"girar rotar voltear pagina"},"compress-pdf":{"title":"Comprimir PDF","desc":"Reduce el tamaño recomprimiendo las páginas como imagen. Atención: el texto dejará de ser seleccionable.","hint":"Un archivo PDF","keywords":"comprimir reducir tamano optimizar"},"watermark":{"title":"Marca de agua","desc":"Estampa un texto en diagonal (ej.: CONFIDENCIAL) en todas las páginas.","hint":"Un archivo PDF","keywords":"marca agua sello confidencial"},"pagenumbers":{"title":"Numerar páginas","desc":"Agrega números de página en el pie o en el encabezado, en el formato que prefieras.","hint":"Un archivo PDF","keywords":"numerar numero paginas pie"},"sign":{"title":"Firmar PDF","desc":"Dibuja tu firma con el dedo o el ratón y aplícala en la página elegida.","hint":"Un archivo PDF","keywords":"firmar firma rubrica"},"pdf-img":{"title":"PDF a imagen","desc":"Convierte cada página del PDF en una imagen JPG o PNG.","hint":"Un archivo PDF","keywords":"pdf imagen jpg png pagina foto"},"img-format":{"title":"Convertir imagen","desc":"Cambia el formato de la imagen entre JPG, PNG y WebP.","hint":"Imágenes JPG, PNG, WebP, GIF o BMP (varias a la vez)","keywords":"imagen jpg png webp formato foto"},"img-compress":{"title":"Comprimir / redimensionar imagen","desc":"Reduce el tamaño y las dimensiones de la imagen, eligiendo el ancho máximo y la calidad.","hint":"Imágenes JPG, PNG, WebP, GIF o BMP (varias a la vez)","keywords":"comprimir redimensionar imagen tamano reducir foto"}},"stepsLabel":"Cómo funciona","step1Title":"Elige la herramienta","step1Text":"Word a PDF, PDF a Word, imagen a PDF y más: todo en una sola cuadrícula.","step2Title":"Suelta el archivo","step2Text":"Arrástralo al área punteada o toca “Seleccionar archivo”. Las herramientas que lo permiten aceptan varios a la vez.","step3Title":"Convierte y descarga","step3Text":"La conversión ocurre en tu dispositivo. El resultado aparece justo debajo, listo para descargar.","faqTitle":"Preguntas frecuentes","faq1q":"¿Mis archivos se envían a algún servidor?","faq1a":"No. En BambuPDF, toda la conversión se ejecuta dentro de tu navegador, usando bibliotecas JavaScript cargadas en la página. Tus documentos no salen del dispositivo: incluso puedes apagar internet después de que cargue la página.","faq2q":"¿Word a PDF mantiene el formato?","faq2a":"Los textos, títulos, negritas, cursivas, listas, tablas e imágenes del .docx se conservan en la mayoría de los casos. Las fuentes muy específicas, los cuadros de texto flotantes y los efectos avanzados de Word pueden salir diferentes. Los archivos .doc antiguos no se aceptan: guárdalos antes como .docx en Word.","faq3q":"¿PDF a Word queda editable de verdad?","faq3a":"Sí: el texto del PDF se extrae y se arma en un .docx editable, página por página, con títulos detectados por el tamaño de la fuente. El diseño exacto (columnas, posiciones, imágenes) no se reproduce. Los PDFs escaneados, que son solo imagen, no tienen texto para extraer y darán error: en esos casos haría falta OCR.","faq4q":"¿Cuál es el tamaño máximo de archivo?","faq4a":"La página no impone ningún límite, pero como todo se ejecuta en tu dispositivo, los archivos muy grandes (de más de unos 50 MB) pueden tardar o trabarse en móviles más simples. Si se traba, inténtalo de nuevo con menos archivos por vez.","faq5q":"¿Comprimir PDF mantiene el texto seleccionable?","faq5a":"No. La compresión de BambuPDF recomprime cada página como imagen, así que el texto deja de ser seleccionable y buscable. Funciona bien con PDFs escaneados o llenos de fotos; en PDFs solo de texto el archivo puede incluso crecer: la herramienta avisa comparando los tamaños.","faq6q":"¿Y PowerPoint, Excel y OCR?","faq6a":"PowerPoint a PDF extrae el texto y las imágenes de cada diapositiva (sin reproducir el diseño ni las animaciones). Excel/CSV a PDF arma la tabla de la hoja, y PDF a Excel separa el texto en columnas por los espacios: las tablas complejas pueden necesitar ajustes. El OCR (reconocer texto en un PDF escaneado) no está incluido: un PDF solo de imagen no genera Word, Excel ni texto aquí.","faq7q":"¿Puedo unir varios PDFs en uno solo?","faq7a":"Puedes: usa “Unir PDFs”, selecciona los archivos en el orden deseado (el orden de la lista es el orden final) y descarga el PDF único. Para el camino inverso, “Dividir PDF” extrae páginas o las separa todas.","footer":"<b>BambuPDF</b> — convierte, organiza y edita archivos rápido, directamente desde el navegador. Ningún archivo sale de tu dispositivo.","opt":{"pageSize":"Tamaño de la página","letter":"Carta (Letter)","margin":"Margen","marginNarrow":"Estrecho","marginNormal":"Normal","marginWide":"Ancho","marginNone":"Sin margen","marginSmall":"Pequeño","pageBreaks":"Salto de página en Word","breaksKeep":"Mantener (una página del PDF = una de Word)","breaksFlow":"Texto corrido, sin saltos","imageSize":"Tamaño de la imagen","orientation":"Orientación","auto":"Automática","portrait":"Vertical","landscape":"Horizontal","mode":"Modo","splitRange":"Extraer páginas a un PDF","splitEach":"Separar todas las páginas (ZIP)","pagesRangeLabel":"Páginas (ej.: 1-3, 5, 8-10)","imageFormat":"Formato de la imagen","resolution":"Resolución","resNormal":"Normal","resHigh":"Alta","resLight":"Ligera (archivo menor)","convertTo":"Convertir a","sheetOrientation":"Orientación de la página","autoByWidth":"Automática (según el ancho de la tabla)","rotate":"Girar","clockwise90":"90° (sentido horario)","counterclockwise270":"270° (sentido antihorario)","pagesOptionalAll":"Páginas (vacío = todas; ej.: 1, 3-5)","allPlaceholder":"Todas","whatToDo":"Qué hacer","reorderOpt":"Reordenar (nuevo orden de las páginas)","removeOpt":"Eliminar páginas","pagesLabel":"Páginas (ej.: 3, 1, 2, 4)","compressionLevel":"Nivel de compresión","levelMedium":"Medio (equilibrio)","levelStrong":"Fuerte (archivo menor)","levelLight":"Ligero (más calidad)","compressWarning":"⚠ Las páginas se convierten en imagen: el texto dejará de ser seleccionable. En PDFs solo de texto, el archivo puede incluso crecer: comprueba el tamaño en el resultado.","watermarkText":"Texto de la marca de agua","watermarkDefault":"CONFIDENCIAL","transparency":"Transparencia","soft":"Suave","medium":"Media","strong":"Fuerte","color":"Color","gray":"Gris","red":"Rojo","blue":"Azul","position":"Posición","footerCenter":"Pie — centro","footerRight":"Pie — derecha","footerLeft":"Pie — izquierda","topCenter":"Arriba — centro","topRight":"Arriba — derecha","format":"Formato","pageFormat1":"Página 1","pageFormatOf":"Página 1 de 10","startNumber":"Empezar desde el número","drawSignature":"Dibuja tu firma","signPadLabel":"Área para dibujar la firma","clearSignature":"Borrar firma","signPageLabel":"Página (vacío = última)","lastPlaceholder":"Última","positionOnPage":"Posición en la página","bottomRight":"Inferior derecha","bottomCenter":"Inferior centro","bottomLeft":"Inferior izquierda","size":"Tamaño","sizeMedium":"Mediano","sizeSmall":"Pequeño","sizeLarge":"Grande","maxWidth":"Ancho máximo","keepOriginal":"Mantener el original","quality":"Calidad","qualityGood":"Buena (80%)","qualityMedium":"Media (60%)","qualityLow":"Baja (40% — archivo menor)","outputFormat":"Formato de salida","mergeNote":"El orden de la lista de arriba es el orden de las páginas en el PDF final. Elimina y vuelve a agregar para reordenar."},"msg":{"libLoad":"La biblioteca {name} no se cargó. Comprueba tu conexión y recarga la página.","fileFallback":"archivo","genericExt":"arch","removeFile":"Eliminar {name}","rejected":"No aceptado en esta herramienta: <b>{names}</b>. Esperado: {hint}.","bigFile":"Archivo grande ({size}): la conversión se ejecuta en tu dispositivo y puede tardar.","emptyDoc":"Documento vacío.","ready":"{size} — ¡listo!","download":"⬇ Descargar","done":"✓ Conversión completada.","tapDownload":"Toca <b>Descargar</b> para guardar.","imageGenFail":"Error al generar la imagen.","imageReadFail":"No pude leer la imagen {name}.","generatingPdf":"Generando PDF… página {page}","docxReadFail":"No pude leer ese .docx. Puede estar dañado o protegido con contraseña.","docEmpty":"El documento parece vacío: nada para convertir.","pdfOpenFail":"No pude abrir ese PDF. Puede estar dañado o protegido con contraseña.","readingPage":"Leyendo página {p} de {total}…","pdfNoText":"No encontré texto en ese PDF: probablemente está escaneado (solo imagen). Para ese caso haría falta OCR, que esta página no hace.","addingImage":"Agregando imagen {i} de {total}…","openFileFail":"No pude abrir {name}. Puede estar dañado o protegido con contraseña.","merging":"Uniendo {i} de {total}: {name}","rangeParseFail":"No entendí «{part}». Usa algo como 1-3, 5, 8-10.","pageNotExist":"La página {p} no existe: el PDF tiene {total} página(s).","rangeEmpty":"Indica qué páginas extraer, ej.: 1-3, 5.","splittingPage":"Separando página {i} de {total}…","convertingPage":"Convirtiendo página {p} de {total}…","convertingItem":"Convirtiendo {i} de {total}…","browserNoFormat":"Tu navegador no puede generar {format}. Prueba PNG o JPG.","pageHeading":"--- Página {n} ---","spreadsheetReadFail":"No pude leer esa hoja de cálculo. Comprueba que el archivo no esté dañado ni protegido con contraseña.","spreadsheetNoSheets":"La hoja de cálculo no tiene ninguna pestaña.","spreadsheetEmpty":"La hoja de cálculo parece vacía: nada para convertir.","pptxOpenFail":"No pude abrir ese .pptx. Puede estar dañado.","pptxNoSlides":"No encontré diapositivas en ese archivo .pptx.","readingSlide":"Leyendo diapositiva {i} de {total}…","slide":"Diapositiva {n}","slideNoText":"(diapositiva sin texto)","noTextPage":"(sin texto en esta página)","sheetPage":"Página {n}","organizeOrderEmpty":"Indica el nuevo orden de las páginas, ej.: 3, 1, 2, 4. El PDF tiene {total} página(s).","organizeRemoveEmpty":"Indica las páginas para eliminar, ej.: 2, 5. El PDF tiene {total} página(s).","organizeRemoveAll":"Marcaste todas las páginas para eliminar: quedaría un PDF vacío.","compressingPage":"Comprimiendo página {p} de {total}…","compressSize":"Tamaño: {from} → {to}.","compressBigger":"Atención: el resultado ({result}) quedó mayor que el original ({original}): ese PDF ya era ligero. Conviene mantener el original.","watermarkEmpty":"Escribe el texto de la marca de agua.","startNumberInvalid":"El número inicial debe ser un número, ej.: 1.","pageLabel":"Página {n}","pageOfLabel":"Página {n} de {total}","signDrawFirst":"Dibuja tu firma en el área indicada antes de convertir.","signPageInvalid":"Página no válida: el PDF tiene {total} página(s). Déjalo vacío para firmar la última.","compressingItem":"Comprimiendo {i} de {total}…","totalSize":"Tamaño total: {from} → {to}.","converting":"Convirtiendo…","genericError":"Algo salió mal en la conversión. Prueba con otro archivo."},"notes":{"wordPdf":"Comprueba el formato: las fuentes y efectos avanzados de Word pueden salir diferentes.","pdfWord":"El .docx trae el texto editable; el diseño exacto del PDF no se reproduce.","pptxPdf":"El PDF trae el texto y las imágenes de las diapositivas; el diseño y las animaciones de PowerPoint no se reproducen.","pdfExcel":"Comprueba las columnas: las tablas complejas pueden necesitar ajustes en la hoja.","compressPdf":"Recordatorio: las páginas se convirtieron en imagen y el texto ya no es seleccionable.","sign":"Firma aplicada. Comprueba la posición antes de enviar el documento."},"out":{"images":"imagenes","merged":"pdfs-unidos","page":"pagina","pages":"paginas","rotated":"girado","reordered":"reordenado","withoutPages":"sin-paginas","compressedPdf":"comprimido","watermarked":"marca-de-agua","numbered":"numerado","signed":"firmado","compressedImg":"comprimida"}}};
+var BAMBU_LANGS = ["pt","en","es"];
+function bambuNormLang(v){
+  if(!v) return null;
+  var c = String(v).toLowerCase().slice(0,2);
+  return BAMBU_LANGS.indexOf(c) > -1 ? c : null;
+}
+function bambuDetectLang(){
+  try{
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var fromUrl = bambuNormLang(q);
+    if(fromUrl) return fromUrl;
+  }catch(e){}
+  try{
+    var saved = bambuNormLang(window.localStorage.getItem("bambupdf-lang"));
+    if(saved) return saved;
+  }catch(e){}
+  var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+  for(var i=0;i<prefs.length;i++){
+    var c = bambuNormLang(prefs[i]);
+    if(c) return c;
+  }
+  return "en";
+}
+var BAMBU_LANG = bambuDetectLang();
+function t(key, params){
+  var node = I18N[BAMBU_LANG], parts = key.split(".");
+  for(var i=0;i<parts.length && node;i++) node = node[parts[i]];
+  if(typeof node !== "string"){
+    node = I18N.en;
+    for(var j=0;j<parts.length && node;j++) node = node[parts[j]];
+  }
+  if(typeof node !== "string") return key;
+  if(params) node = node.replace(/\{(\w+)\}/g, function(m,k){
+    return params[k] != null ? String(params[k]) : m;
+  });
+  return node;
+}
+function bambuApplyStatic(){
+  document.documentElement.lang = BAMBU_LANG === "pt" ? "pt-BR" : BAMBU_LANG;
+  document.title = t("metaTitle");
+  var meta = document.querySelector('meta[name="description"]');
+  if(meta) meta.setAttribute("content", t("metaDesc"));
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function(el){
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-placeholder]"), function(el){
+    el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function(el){
+    el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#langSwitch button"), function(b){
+    var on = b.getAttribute("data-lang") === BAMBU_LANG;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var toolId = window.__bambuCurrentToolId || "word-pdf";
+  var tool = I18N[BAMBU_LANG].tools[toolId];
+  var multiple = !!window.__bambuToolMultiple;
+  var el;
+  if(tool){
+    if((el = document.getElementById("wsTitle"))) el.textContent = tool.title;
+    if((el = document.getElementById("wsDesc"))) el.textContent = tool.desc;
+    if((el = document.getElementById("dropSmall"))) el.textContent = t("dropSmall", {hint: tool.hint});
+  }
+  if((el = document.getElementById("dropBig"))) el.textContent = t(multiple ? "dropBigMultiple" : "dropBigSingle");
+  if((el = document.getElementById("pickBtn"))) el.textContent = t(multiple ? "pickMultiple" : "pickSingle");
+  if((el = document.getElementById("convertBtn"))){
+    var n = window.__bambuFileCount || 0;
+    el.textContent = n > 1 ? t("convertCount", {n: n}) : t("convert");
+  }
+}
+function setBambuLang(lang, opts){
+  lang = bambuNormLang(lang);
+  if(!lang) return;
+  opts = opts || {};
+  var prev = BAMBU_LANG;
+  BAMBU_LANG = lang;
+  window.BAMBU_LANG = lang;
+  if(opts.save){ try{ window.localStorage.setItem("bambupdf-lang", lang); }catch(e){} }
+  if(opts.updateUrl){
+    try{
+      var url = new URL(window.location.href);
+      url.searchParams.set("lang", lang);
+      window.history.replaceState(null, "", url.toString());
+    }catch(e){}
+  }
+  bambuApplyStatic();
+  if(window.__bambuApplyLanguage) window.__bambuApplyLanguage(prev);
+}
+window.I18N = I18N; window.t = t; window.BAMBU_LANG = BAMBU_LANG; window.setBambuLang = setBambuLang;
+Array.prototype.forEach.call(document.querySelectorAll("#langSwitch button"), function(b){
+  b.addEventListener("click", function(){
+    setBambuLang(b.getAttribute("data-lang"), {save: true, updateUrl: true});
+  });
+});
+bambuApplyStatic();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
@@ -270,139 +381,133 @@ var ICONS = {
   shrink:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path d="m4 4 6 6M20 4l-6 6M4 20l6-6M20 20l-6-6"/></svg>',
   slides:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v3M8 21h8M7 12l3.5-4 2.5 2.5L17 7"/></svg>'
 };
-var CATS=["Todas","Converter","Organizar PDF","Editar PDF","Imagem"];
+var CATS=["all","convert","organize","edit","image"];
 
 var TOOLS = [
- {id:"word-pdf", cat:"Converter", icon:"doc", color:"#2b579a", title:"Word para PDF",
-  desc:"Transforme documentos .docx em PDF, com pré-visualização antes de converter.",
-  accept:".docx", multiple:false, exts:["docx"], hint:"Arquivo .docx do Word (um por vez)",
-  keywords:"word docx documento texto"},
- {id:"pdf-word", cat:"Converter", icon:"doc", color:"#e8442e", title:"PDF para Word",
-  desc:"Extraia o texto do PDF para um .docx editável, página por página.",
-  accept:".pdf,application/pdf", multiple:false, exts:["pdf"], hint:"Arquivo PDF com texto selecionável",
-  keywords:"pdf word docx editar texto"},
- {id:"img-pdf", cat:"Converter", icon:"img", color:"#7c3aed", title:"Imagem para PDF",
-  desc:"Junte JPG, PNG ou WebP num PDF — uma imagem por página, na ordem que você escolher.",
+ {id:"word-pdf", cat:"convert", icon:"doc", color:"#2b579a",
+  accept:".docx", multiple:false, exts:["docx"]},
+ {id:"pdf-word", cat:"convert", icon:"doc", color:"#e8442e",
+  accept:".pdf,application/pdf", multiple:false, exts:["pdf"]},
+ {id:"img-pdf", cat:"convert", icon:"img", color:"#7c3aed",
   accept:"image/jpeg,image/png,image/webp,image/gif,image/bmp", multiple:true,
-  exts:["jpg","jpeg","png","webp","gif","bmp"], hint:"Imagens JPG, PNG, WebP, GIF ou BMP (várias de uma vez)",
-  keywords:"imagem jpg png foto picture"},
- {id:"excel-pdf", cat:"Converter", icon:"sheet", color:"#1e7d46", title:"Excel / CSV para PDF",
-  desc:"Planilhas .xlsx, .xls e .csv viram PDF em tabela, aba por aba.",
-  accept:".xlsx,.xls,.csv", multiple:false, exts:["xlsx","xls","csv"], hint:"Planilha .xlsx, .xls ou .csv",
-  keywords:"excel planilha xlsx csv tabela"},
- {id:"pptx-pdf", cat:"Converter", icon:"slides", color:"#c2410c", title:"PowerPoint para PDF",
-  desc:"Extrai o texto e as imagens de cada slide .pptx para um PDF de leitura. O layout original não é reproduzido.",
-  accept:".pptx", multiple:false, exts:["pptx"], hint:"Apresentação .pptx",
-  keywords:"powerpoint pptx slides apresentacao"},
- {id:"pdf-excel", cat:"Converter", icon:"sheet", color:"#15803d", title:"PDF para Excel",
-  desc:"Extrai o texto do PDF para uma planilha .xlsx, separando colunas pelos espaços. Tabelas complexas podem precisar de ajuste.",
-  accept:".pdf,application/pdf", multiple:false, exts:["pdf"], hint:"Arquivo PDF com texto selecionável",
-  keywords:"pdf excel xlsx planilha tabela"},
- {id:"pdf-text", cat:"Converter", icon:"doc", color:"#475569", title:"PDF para texto",
-  desc:"Extraia todo o texto do PDF num arquivo .txt simples.",
-  accept:".pdf,application/pdf", multiple:false, exts:["pdf"], hint:"Arquivo PDF com texto selecionável",
-  keywords:"pdf texto txt extrair"},
- {id:"merge", cat:"Organizar PDF", icon:"merge", color:"#0e7c4a", title:"Juntar PDFs",
-  desc:"Combine vários PDFs num arquivo só, na ordem da lista.",
-  accept:".pdf,application/pdf", multiple:true, exts:["pdf"], hint:"Dois ou mais arquivos PDF",
-  keywords:"juntar unir mesclar merge combinar"},
- {id:"split", cat:"Organizar PDF", icon:"split", color:"#d97706", title:"Dividir PDF",
-  desc:"Extraia um intervalo de páginas ou separe cada página num PDF próprio.",
-  accept:".pdf,application/pdf", multiple:false, exts:["pdf"], hint:"Um arquivo PDF",
-  keywords:"dividir separar extrair paginas cortar"},
- {id:"organize", cat:"Organizar PDF", icon:"pages", color:"#0369a1", title:"Organizar páginas",
-  desc:"Reordene as páginas na ordem que quiser ou remova as páginas indicadas.",
-  accept:".pdf,application/pdf", multiple:false, exts:["pdf"], hint:"Um arquivo PDF",
-  keywords:"organizar reordenar remover apagar paginas ordem"},
- {id:"rotate", cat:"Organizar PDF", icon:"rotate", color:"#6d28d9", title:"Girar PDF",
-  desc:"Gire todas as páginas ou só as indicadas em 90°, 180° ou 270°.",
-  accept:".pdf,application/pdf", multiple:false, exts:["pdf"], hint:"Um arquivo PDF",
-  keywords:"girar rotacionar virar pagina deitada"},
- {id:"compress-pdf", cat:"Organizar PDF", icon:"shrink", color:"#b91c1c", title:"Comprimir PDF",
-  desc:"Reduz o tamanho recomprimindo as páginas como imagem. Atenção: o texto deixa de ser selecionável.",
-  accept:".pdf,application/pdf", multiple:false, exts:["pdf"], hint:"Um arquivo PDF",
-  keywords:"comprimir reduzir tamanho leve otimizar"},
- {id:"watermark", cat:"Editar PDF", icon:"drop", color:"#0e7490", title:"Marca d'água",
-  desc:"Carimbe um texto diagonal (ex.: CONFIDENCIAL) em todas as páginas.",
-  accept:".pdf,application/pdf", multiple:false, exts:["pdf"], hint:"Um arquivo PDF",
-  keywords:"marca dagua carimbo confidencial watermark"},
- {id:"pagenumbers", cat:"Editar PDF", icon:"hash", color:"#334155", title:"Numerar páginas",
-  desc:"Adicione números de página no rodapé ou no topo, no formato que preferir.",
-  accept:".pdf,application/pdf", multiple:false, exts:["pdf"], hint:"Um arquivo PDF",
-  keywords:"numerar numero paginas rodape"},
- {id:"sign", cat:"Editar PDF", icon:"pen", color:"#1e7d46", title:"Assinar PDF",
-  desc:"Desenhe sua assinatura com o dedo ou o mouse e aplique na página escolhida.",
-  accept:".pdf,application/pdf", multiple:false, exts:["pdf"], hint:"Um arquivo PDF",
-  keywords:"assinar assinatura rubrica sign"},
- {id:"pdf-img", cat:"Imagem", icon:"img", color:"#0e7490", title:"PDF para imagem",
-  desc:"Converta cada página do PDF em imagem JPG ou PNG.",
-  accept:".pdf,application/pdf", multiple:false, exts:["pdf"], hint:"Um arquivo PDF",
-  keywords:"pdf imagem jpg png pagina foto"},
- {id:"img-format", cat:"Imagem", icon:"swap", color:"#be185d", title:"Converter imagem",
-  desc:"Troque o formato da imagem entre JPG, PNG e WebP.",
+  exts:["jpg","jpeg","png","webp","gif","bmp"]},
+ {id:"excel-pdf", cat:"convert", icon:"sheet", color:"#1e7d46",
+  accept:".xlsx,.xls,.csv", multiple:false, exts:["xlsx","xls","csv"]},
+ {id:"pptx-pdf", cat:"convert", icon:"slides", color:"#c2410c",
+  accept:".pptx", multiple:false, exts:["pptx"]},
+ {id:"pdf-excel", cat:"convert", icon:"sheet", color:"#15803d",
+  accept:".pdf,application/pdf", multiple:false, exts:["pdf"]},
+ {id:"pdf-text", cat:"convert", icon:"doc", color:"#475569",
+  accept:".pdf,application/pdf", multiple:false, exts:["pdf"]},
+ {id:"merge", cat:"organize", icon:"merge", color:"#0e7c4a",
+  accept:".pdf,application/pdf", multiple:true, exts:["pdf"]},
+ {id:"split", cat:"organize", icon:"split", color:"#d97706",
+  accept:".pdf,application/pdf", multiple:false, exts:["pdf"]},
+ {id:"organize", cat:"organize", icon:"pages", color:"#0369a1",
+  accept:".pdf,application/pdf", multiple:false, exts:["pdf"]},
+ {id:"rotate", cat:"organize", icon:"rotate", color:"#6d28d9",
+  accept:".pdf,application/pdf", multiple:false, exts:["pdf"]},
+ {id:"compress-pdf", cat:"organize", icon:"shrink", color:"#b91c1c",
+  accept:".pdf,application/pdf", multiple:false, exts:["pdf"]},
+ {id:"watermark", cat:"edit", icon:"drop", color:"#0e7490",
+  accept:".pdf,application/pdf", multiple:false, exts:["pdf"]},
+ {id:"pagenumbers", cat:"edit", icon:"hash", color:"#334155",
+  accept:".pdf,application/pdf", multiple:false, exts:["pdf"]},
+ {id:"sign", cat:"edit", icon:"pen", color:"#1e7d46",
+  accept:".pdf,application/pdf", multiple:false, exts:["pdf"]},
+ {id:"pdf-img", cat:"image", icon:"img", color:"#0e7490",
+  accept:".pdf,application/pdf", multiple:false, exts:["pdf"]},
+ {id:"img-format", cat:"image", icon:"swap", color:"#be185d",
   accept:"image/jpeg,image/png,image/webp,image/gif,image/bmp", multiple:true,
-  exts:["jpg","jpeg","png","webp","gif","bmp"], hint:"Imagens JPG, PNG, WebP, GIF ou BMP (várias de uma vez)",
-  keywords:"imagem jpg png webp formato foto"},
- {id:"img-compress", cat:"Imagem", icon:"shrink", color:"#a16207", title:"Comprimir / redimensionar imagem",
-  desc:"Reduza o tamanho e as dimensões da imagem, escolhendo largura máxima e qualidade.",
+  exts:["jpg","jpeg","png","webp","gif","bmp"]},
+ {id:"img-compress", cat:"image", icon:"shrink", color:"#a16207",
   accept:"image/jpeg,image/png,image/webp,image/gif,image/bmp", multiple:true,
-  exts:["jpg","jpeg","png","webp","gif","bmp"], hint:"Imagens JPG, PNG, WebP, GIF ou BMP (várias de uma vez)",
-  keywords:"comprimir redimensionar imagem tamanho reduzir foto"}
+  exts:["jpg","jpeg","png","webp","gif","bmp"]}
 ];
 
-var state = { tool: TOOLS[0], files: [], cat: "Todas", query: "" };
+var state = { tool: TOOLS[0], files: [], cat: "all", query: "" };
+var lastResults = null, statusState = null;
 var $ = function(id){ return document.getElementById(id); };
 var grid=$("grid"), drop=$("drop"), fileInput=$("fileInput"), fileList=$("fileList"),
     optionsEl=$("options"), statusEl=$("status"), resultsEl=$("results"),
     convertBtn=$("convertBtn"), clearBtn=$("clearBtn"), previewEl=$("preview");
 
 /* ---------- helpers ---------- */
-function fmtSize(n){ if(n<1024) return n+" B"; if(n<1048576) return (n/1024).toFixed(1).replace(".",",")+" KB";
-  return (n/1048576).toFixed(1).replace(".",",")+" MB"; }
+function fmtSize(n){ var dec=BAMBU_LANG==="en"?".":",";
+  function f(v){ return v.toFixed(1).replace(".",dec); }
+  if(n<1024) return n+" B"; if(n<1048576) return f(n/1024)+" KB";
+  return f(n/1048576)+" MB"; }
 function extOf(name){ var m=/\.([^.]+)$/.exec(name||""); return m?m[1].toLowerCase():""; }
-function baseName(name){ return (name||"arquivo").replace(/\.[^.]+$/,"") || "arquivo"; }
+function baseName(name){ return (name||t("msg.fileFallback")).replace(/\.[^.]+$/,"") || t("msg.fileFallback"); }
 function tick(){ return new Promise(function(r){ setTimeout(r,30); }); }
-function setStatus(kind, html){ statusEl.className="status show "+kind; statusEl.innerHTML=html; }
-function clearStatus(){ statusEl.className="status"; statusEl.innerHTML=""; }
+function setStatus(kind, html, desc){ statusEl.className="status show "+kind; statusEl.innerHTML=html;
+  statusState = desc || {kind:kind, html:html}; }
+function clearStatus(){ statusEl.className="status"; statusEl.innerHTML=""; statusState=null; }
+function setStatusT(kind, key, params, spinner){
+  params = params || {};
+  var renderParams = params;
+  if(key==="msg.rejected") renderParams = Object.assign({}, params, {hint: esc(toolText(state.tool).hint)});
+  setStatus(kind, (spinner?'<span class="spinner"></span>':"")+t(key, renderParams),
+    {kind:kind, key:key, params:params, spinner:!!spinner});
+}
+function errT(key, params){
+  var e = new Error(t(key, params)); e.i18nKey = key; e.i18nParams = params || {}; return e;
+}
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function needLib(name, globalName){
-  if(!window[globalName]) throw new Error("A biblioteca "+name+" não carregou. Verifique sua conexão e recarregue a página.");
+  if(!window[globalName]) throw errT("msg.libLoad", {name:name});
 }
 
 /* ---------- tool grid ---------- */
-TOOLS.forEach(function(t){
-  var b=document.createElement("button");
-  b.type="button"; b.className="tool"; b.dataset.id=t.id;
-  b.style.setProperty("--tc",t.color);
-  b.setAttribute("aria-label",t.title);
-  b.innerHTML='<span class="ic">'+ICONS[t.icon]+'</span><span class="cat-tag">'+esc(t.cat)+'</span><h3>'+esc(t.title)+'</h3><p>'+esc(t.desc)+
-    '</p><span class="go">Usar ferramenta →</span>';
-  b.addEventListener("click",function(){ selectTool(t.id,true); });
-  grid.appendChild(b);
-});
+function toolText(tool){ return I18N[BAMBU_LANG].tools[tool.id]; }
+function normText(str){
+  return String(str).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+function renderGrid(){
+  grid.innerHTML="";
+  TOOLS.forEach(function(tool){
+    var txt=toolText(tool);
+    var b=document.createElement("button");
+    b.type="button"; b.className="tool"+(state.tool.id===tool.id?" active":""); b.dataset.id=tool.id;
+    b.style.setProperty("--tc",tool.color);
+    b.setAttribute("aria-label",txt.title);
+    b.innerHTML='<span class="ic">'+ICONS[tool.icon]+'</span><span class="cat-tag">'+esc(t("cats."+tool.cat))+
+      '</span><h3>'+esc(txt.title)+'</h3><p>'+esc(txt.desc)+
+      '</p><span class="go">'+esc(t("go"))+'</span>';
+    b.addEventListener("click",function(){ selectTool(tool.id,true); });
+    grid.appendChild(b);
+  });
+}
+function renderCats(){
+  var catsEl=$("cats"); catsEl.innerHTML="";
+  CATS.forEach(function(c){
+    var b=document.createElement("button");
+    b.type="button"; b.className="cat"+(state.cat===c?" active":""); b.textContent=t("cats."+c);
+    b.addEventListener("click",function(){
+      state.cat=c;
+      Array.prototype.forEach.call(catsEl.children,function(x){x.classList.toggle("active",x===b);});
+      applyFilter();
+    });
+    catsEl.appendChild(b);
+  });
+}
 function applyFilter(){
-  var visible=0;
+  var visible=0, q=normText(state.query);
   Array.prototype.forEach.call(grid.children,function(card){
-    var t=TOOLS.filter(function(x){return x.id===card.dataset.id;})[0];
-    var show=(state.cat==="Todas"||t.cat===state.cat) &&
-      (!state.query || (t.title+" "+t.desc+" "+t.keywords+" "+t.cat).toLowerCase().indexOf(state.query)>-1);
+    var tool=TOOLS.filter(function(x){return x.id===card.dataset.id;})[0];
+    var hay="";
+    BAMBU_LANGS.forEach(function(l){
+      var txt=I18N[l].tools[tool.id];
+      hay+=" "+txt.title+" "+txt.desc+" "+txt.keywords+" "+I18N[l].cats[tool.cat];
+    });
+    var show=(state.cat==="all"||tool.cat===state.cat) && (!q || normText(hay).indexOf(q)>-1);
     card.style.display=show?"":"none"; if(show)visible++;
   });
   $("noResults").style.display=visible?"none":"block";
 }
 $("search").addEventListener("input",function(e){
-  state.query=e.target.value.trim().toLowerCase(); applyFilter();
-});
-CATS.forEach(function(c){
-  var b=document.createElement("button");
-  b.type="button"; b.className="cat"+(c==="Todas"?" active":""); b.textContent=c;
-  b.addEventListener("click",function(){
-    state.cat=c;
-    Array.prototype.forEach.call($("cats").children,function(x){x.classList.toggle("active",x===b);});
-    applyFilter();
-  });
-  $("cats").appendChild(b);
+  state.query=e.target.value.trim(); applyFilter();
 });
 
 /* ---------- options per tool ---------- */
@@ -410,65 +515,86 @@ function optSelect(id,label,opts){
   return '<label class="opt">'+label+'<select id="opt-'+id+'">'+
     opts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join("")+'</select></label>';
 }
-function renderOptions(){
+function renderOptions(preserve, prevLang){
   var id=state.tool.id, html="";
+  var saved={}, savedSignCanvas=null, savedSignDrawn=false;
+  if(preserve){
+    Array.prototype.forEach.call(optionsEl.querySelectorAll("[id^='opt-']"),function(el){ saved[el.id]=el.value; });
+    var oldPad=$("signPad");
+    if(oldPad && signDrawn){ savedSignCanvas=oldPad; savedSignDrawn=true; }
+    if(saved["opt-text"]!==undefined && prevLang && I18N[prevLang] &&
+       saved["opt-text"]===I18N[prevLang].opt.watermarkDefault) delete saved["opt-text"];
+  }
   if(id==="word-pdf"){
-    html=optSelect("page","Tamanho da página",[["a4","A4"],["letter","Carta (Letter)"]])+
-         optSelect("margin","Margem",[["normal","Normal"],["estreita","Estreita"],["larga","Larga"]]);
+    html=optSelect("page",t("opt.pageSize"),[["a4","A4"],["letter",t("opt.letter")]])+
+         optSelect("margin",t("opt.margin"),[["normal",t("opt.marginNormal")],["estreita",t("opt.marginNarrow")],["larga",t("opt.marginWide")]]);
   }else if(id==="pdf-word"){
-    html=optSelect("breaks","Quebra de página no Word",[["sim","Manter (uma página do PDF = uma do Word)"],["nao","Texto corrido, sem quebras"]]);
+    html=optSelect("breaks",t("opt.pageBreaks"),[["sim",t("opt.breaksKeep")],["nao",t("opt.breaksFlow")]]);
   }else if(id==="img-pdf"){
-    html=optSelect("page","Tamanho da página",[["a4","A4"],["letter","Carta (Letter)"],["imagem","Tamanho da imagem"]])+
-         optSelect("orient","Orientação",[["auto","Automática"],["portrait","Retrato (em pé)"],["landscape","Paisagem (deitada)"]])+
-         optSelect("margin","Margem",[["sem","Sem margem"],["pequena","Pequena"],["normal","Normal"]]);
+    html=optSelect("page",t("opt.pageSize"),[["a4","A4"],["letter",t("opt.letter")],["imagem",t("opt.imageSize")]])+
+         optSelect("orient",t("opt.orientation"),[["auto",t("opt.auto")],["portrait",t("opt.portrait")],["landscape",t("opt.landscape")]])+
+         optSelect("margin",t("opt.margin"),[["sem",t("opt.marginNone")],["pequena",t("opt.marginSmall")],["normal",t("opt.marginNormal")]]);
   }else if(id==="split"){
-    html=optSelect("mode","Modo",[["range","Extrair páginas para um PDF"],["each","Separar todas as páginas (ZIP)"]])+
-         '<label class="opt" id="rangeWrap">Páginas (ex.: 1-3, 5, 8-10)<input type="text" id="opt-range" placeholder="1-3, 5"></label>';
+    html=optSelect("mode",t("opt.mode"),[["range",t("opt.splitRange")],["each",t("opt.splitEach")]])+
+         '<label class="opt" id="rangeWrap">'+esc(t("opt.pagesRangeLabel"))+'<input type="text" id="opt-range" placeholder="1-3, 5"></label>';
   }else if(id==="pdf-img"){
-    html=optSelect("format","Formato da imagem",[["jpg","JPG"],["png","PNG"]])+
-         optSelect("scale","Resolução",[["1.5","Normal"],["2.5","Alta"],["1","Leve (arquivo menor)"]]);
+    html=optSelect("format",t("opt.imageFormat"),[["jpg","JPG"],["png","PNG"]])+
+         optSelect("scale",t("opt.resolution"),[["1.5",t("opt.resNormal")],["2.5",t("opt.resHigh")],["1",t("opt.resLight")]]);
   }else if(id==="img-format"){
-    html=optSelect("format","Converter para",[["png","PNG"],["jpg","JPG"],["webp","WebP"]]);
+    html=optSelect("format",t("opt.convertTo"),[["png","PNG"],["jpg","JPG"],["webp","WebP"]]);
   }else if(id==="excel-pdf"){
-    html=optSelect("orient","Orientação da página",[["auto","Automática (pela largura da tabela)"],["portrait","Retrato (em pé)"],["landscape","Paisagem (deitada)"]])+
-         optSelect("page","Tamanho da página",[["a4","A4"],["letter","Carta (Letter)"]]);
+    html=optSelect("orient",t("opt.sheetOrientation"),[["auto",t("opt.autoByWidth")],["portrait",t("opt.portrait")],["landscape",t("opt.landscape")]])+
+         optSelect("page",t("opt.pageSize"),[["a4","A4"],["letter",t("opt.letter")]]);
   }else if(id==="rotate"){
-    html=optSelect("angle","Girar",[["90","90° (horário)"],["180","180°"],["270","270° (anti-horário)"]])+
-         '<label class="opt">Páginas (vazio = todas; ex.: 1, 3-5)<input type="text" id="opt-pages" placeholder="Todas"></label>';
+    html=optSelect("angle",t("opt.rotate"),[["90",t("opt.clockwise90")],["180","180°"],["270",t("opt.counterclockwise270")]])+
+         '<label class="opt">'+esc(t("opt.pagesOptionalAll"))+'<input type="text" id="opt-pages" placeholder="'+esc(t("opt.allPlaceholder"))+'"></label>';
   }else if(id==="organize"){
-    html=optSelect("mode","O que fazer",[["reorder","Reordenar (nova ordem das páginas)"],["remove","Remover páginas"]])+
-         '<label class="opt">Páginas (ex.: 3, 1, 2, 4)<input type="text" id="opt-pages" placeholder="3, 1, 2, 4"></label>';
+    html=optSelect("mode",t("opt.whatToDo"),[["reorder",t("opt.reorderOpt")],["remove",t("opt.removeOpt")]])+
+         '<label class="opt">'+esc(t("opt.pagesLabel"))+'<input type="text" id="opt-pages" placeholder="3, 1, 2, 4"></label>';
   }else if(id==="compress-pdf"){
-    html=optSelect("level","Nível de compressão",[["media","Média (equilíbrio)"],["forte","Forte (menor arquivo)"],["leve","Leve (mais qualidade)"]])+
-         '<p style="margin:0;color:var(--warn);font-size:.92rem;font-weight:600">⚠ As páginas viram imagem: o texto deixa de ser selecionável. Em PDFs só de texto, o arquivo pode até crescer — confira o tamanho no resultado.</p>';
+    html=optSelect("level",t("opt.compressionLevel"),[["media",t("opt.levelMedium")],["forte",t("opt.levelStrong")],["leve",t("opt.levelLight")]])+
+         '<p style="margin:0;color:var(--warn);font-size:.92rem;font-weight:600">'+esc(t("opt.compressWarning"))+'</p>';
   }else if(id==="watermark"){
-    html='<label class="opt">Texto da marca d\'água<input type="text" class="wide-in" id="opt-text" value="CONFIDENCIAL" maxlength="40"></label>'+
-         optSelect("opacity","Transparência",[["0.18","Suave"],["0.32","Média"],["0.5","Forte"]])+
-         optSelect("color","Cor",[["cinza","Cinza"],["vermelho","Vermelho"],["azul","Azul"]]);
+    html='<label class="opt">'+esc(t("opt.watermarkText"))+'<input type="text" class="wide-in" id="opt-text" value="'+
+         esc(t("opt.watermarkDefault"))+'" maxlength="40"></label>'+
+         optSelect("opacity",t("opt.transparency"),[["0.18",t("opt.soft")],["0.32",t("opt.medium")],["0.5",t("opt.strong")]])+
+         optSelect("color",t("opt.color"),[["cinza",t("opt.gray")],["vermelho",t("opt.red")],["azul",t("opt.blue")]]);
   }else if(id==="pagenumbers"){
-    html=optSelect("pos","Posição",[["bottom-center","Rodapé — centro"],["bottom-right","Rodapé — direita"],["bottom-left","Rodapé — esquerda"],["top-center","Topo — centro"],["top-right","Topo — direita"]])+
-         optSelect("format","Formato",[["n","1, 2, 3…"],["pagina","Página 1"],["de","Página 1 de 10"]])+
-         '<label class="opt">Começar do número<input type="text" id="opt-start" value="1" inputmode="numeric"></label>';
+    html=optSelect("pos",t("opt.position"),[["bottom-center",t("opt.footerCenter")],["bottom-right",t("opt.footerRight")],
+         ["bottom-left",t("opt.footerLeft")],["top-center",t("opt.topCenter")],["top-right",t("opt.topRight")]])+
+         optSelect("format",t("opt.format"),[["n","1, 2, 3…"],["pagina",t("opt.pageFormat1")],["de",t("opt.pageFormatOf")]])+
+         '<label class="opt">'+esc(t("opt.startNumber"))+'<input type="text" id="opt-start" value="1" inputmode="numeric"></label>';
   }else if(id==="sign"){
-    html='<div class="opt wide"><span>Desenhe sua assinatura</span>'+
-         '<canvas id="signPad" width="900" height="320" aria-label="Área para desenhar a assinatura"></canvas>'+
-         '<span><button type="button" class="btn btn-ghost" id="signClear" style="padding:8px 16px;min-height:40px">Limpar assinatura</button></span></div>'+
-         '<label class="opt">Página (vazio = última)<input type="text" id="opt-page" placeholder="Última" inputmode="numeric"></label>'+
-         optSelect("pos","Posição na página",[["bottom-right","Inferior direita"],["bottom-center","Inferior centro"],["bottom-left","Inferior esquerda"]])+
-         optSelect("size","Tamanho",[["media","Médio"],["pequena","Pequeno"],["grande","Grande"]]);
+    html='<div class="opt wide"><span>'+esc(t("opt.drawSignature"))+'</span>'+
+         '<canvas id="signPad" width="900" height="320" aria-label="'+esc(t("opt.signPadLabel"))+'"></canvas>'+
+         '<span><button type="button" class="btn btn-ghost" id="signClear" style="padding:8px 16px;min-height:40px">'+
+         esc(t("opt.clearSignature"))+'</button></span></div>'+
+         '<label class="opt">'+esc(t("opt.signPageLabel"))+'<input type="text" id="opt-page" placeholder="'+
+         esc(t("opt.lastPlaceholder"))+'" inputmode="numeric"></label>'+
+         optSelect("pos",t("opt.positionOnPage"),[["bottom-right",t("opt.bottomRight")],["bottom-center",t("opt.bottomCenter")],
+         ["bottom-left",t("opt.bottomLeft")]])+
+         optSelect("size",t("opt.size"),[["media",t("opt.sizeMedium")],["pequena",t("opt.sizeSmall")],["grande",t("opt.sizeLarge")]]);
   }else if(id==="img-compress"){
-    html=optSelect("maxw","Largura máxima",[["1600","1600 px"],["1024","1024 px"],["800","800 px"],["0","Manter original"]])+
-         optSelect("quality","Qualidade",[["0.8","Boa (80%)"],["0.6","Média (60%)"],["0.4","Baixa (40% — menor arquivo)"]])+
-         optSelect("format","Formato de saída",[["jpg","JPG"],["webp","WebP"],["png","PNG"]]);
+    html=optSelect("maxw",t("opt.maxWidth"),[["1600","1600 px"],["1024","1024 px"],["800","800 px"],["0",t("opt.keepOriginal")]])+
+         optSelect("quality",t("opt.quality"),[["0.8",t("opt.qualityGood")],["0.6",t("opt.qualityMedium")],["0.4",t("opt.qualityLow")]])+
+         optSelect("format",t("opt.outputFormat"),[["jpg","JPG"],["webp","WebP"],["png","PNG"]]);
   }else if(id==="merge"){
-    html='<p style="margin:0;color:var(--muted);font-size:.92rem">A ordem da lista acima é a ordem das páginas no PDF final. Remova e adicione de novo para reordenar.</p>';
+    html='<p style="margin:0;color:var(--muted);font-size:.92rem">'+esc(t("opt.mergeNote"))+'</p>';
   }
   optionsEl.innerHTML=html;
+  Object.keys(saved).forEach(function(k){ var el=$(k); if(el) el.value=saved[k]; });
   if(id==="split"){
     var mode=$("opt-mode"), wrap=$("rangeWrap");
-    mode.addEventListener("change",function(){ wrap.style.display=mode.value==="range"?"":"none"; });
+    var syncRange=function(){ wrap.style.display=mode.value==="range"?"":"none"; };
+    mode.addEventListener("change",syncRange); syncRange();
   }
-  if(id==="sign") bindSignPad();
+  if(id==="sign"){
+    bindSignPad();
+    if(savedSignCanvas){
+      var pad=$("signPad");
+      if(pad){ pad.getContext("2d").drawImage(savedSignCanvas,0,0); signDrawn=savedSignDrawn; }
+    }
+  }
 }
 function opt(id){ var el=$("opt-"+id); return el?el.value:null; }
 
@@ -507,24 +633,39 @@ function bindSignPad(){
 }
 
 /* ---------- select tool / files ---------- */
+function updateWorkspaceText(){
+  var txt=toolText(state.tool);
+  var ws=$("workspace"); ws.style.setProperty("--tc",state.tool.color);
+  $("wsIcon").innerHTML=ICONS[state.tool.icon];
+  $("wsTitle").textContent=txt.title;
+  $("wsDesc").textContent=txt.desc;
+  $("dropBig").textContent=t(state.tool.multiple?"dropBigMultiple":"dropBigSingle");
+  $("dropSmall").textContent=t("dropSmall",{hint:txt.hint});
+  $("pickBtn").textContent=t(state.tool.multiple?"pickMultiple":"pickSingle");
+  fileInput.accept=state.tool.accept;
+  fileInput.multiple=state.tool.multiple;
+  window.__bambuCurrentToolId=state.tool.id;
+  window.__bambuToolMultiple=state.tool.multiple;
+}
 function selectTool(id, scroll){
-  state.tool=TOOLS.filter(function(t){return t.id===id;})[0];
-  state.files=[];
+  state.tool=TOOLS.filter(function(x){return x.id===id;})[0];
+  state.files=[]; lastResults=null;
   Array.prototype.forEach.call(grid.children,function(c){
     c.classList.toggle("active",c.dataset.id===id);
   });
-  var ws=$("workspace"); ws.style.setProperty("--tc",state.tool.color);
-  $("wsIcon").innerHTML=ICONS[state.tool.icon];
-  $("wsTitle").textContent=state.tool.title;
-  $("wsDesc").textContent=state.tool.desc;
-  $("dropBig").textContent=state.tool.multiple?"Arraste e solte os arquivos aqui":"Arraste e solte o arquivo aqui";
-  $("dropSmall").textContent=state.tool.hint+" — ou selecione do aparelho. Nada sai daqui.";
-  $("pickBtn").textContent=state.tool.multiple?"Selecionar arquivos":"Selecionar arquivo";
-  fileInput.accept=state.tool.accept;
-  fileInput.multiple=state.tool.multiple;
+  updateWorkspaceText();
   renderOptions(); renderFiles(); clearStatus(); resultsEl.innerHTML="";
   previewEl.className="preview";
-  if(scroll) ws.scrollIntoView({behavior:"smooth",block:"start"});
+  if(scroll) $("workspace").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function applyLanguage(prevLang){
+  renderGrid(); renderCats(); applyFilter(); updateWorkspaceText();
+  renderOptions(true, prevLang); renderFiles();
+  if(lastResults) showResults(lastResults.items, lastResults.notes);
+  else if(statusState && statusState.key)
+    setStatusT(statusState.kind, statusState.key, statusState.params, statusState.spinner);
+  else if(statusState && statusState.errorKey)
+    setStatus("err", "✕ "+esc(t(statusState.errorKey, statusState.errorParams)), statusState);
 }
 
 function renderFiles(){
@@ -535,11 +676,11 @@ function renderFiles(){
     if(f.type.indexOf("image/")===0){
       thumb='<img class="thumb" alt="" src="'+URL.createObjectURL(f)+'">';
     }else{
-      thumb='<span class="fic">'+esc(extOf(f.name)||"arq")+'</span>';
+      thumb='<span class="fic">'+esc(extOf(f.name)||t("msg.genericExt"))+'</span>';
     }
     li.innerHTML=thumb+'<div class="meta"><div class="name">'+esc(f.name)+'</div>'+
       '<div class="size">'+fmtSize(f.size)+'</div></div>'+
-      '<button type="button" class="rm" aria-label="Remover '+esc(f.name)+'">×</button>';
+      '<button type="button" class="rm" aria-label="'+esc(t("msg.removeFile",{name:f.name}))+'">×</button>';
     li.querySelector(".rm").addEventListener("click",function(){
       state.files.splice(i,1); renderFiles(); previewEl.className="preview";
     });
@@ -547,7 +688,8 @@ function renderFiles(){
   });
   var min = state.tool.id==="merge" ? 2 : 1;
   convertBtn.disabled = state.files.length < min;
-  convertBtn.textContent = "Converter" + (state.files.length>1 ? " ("+state.files.length+" arquivos)" : "");
+  convertBtn.textContent = state.files.length>1 ? t("convertCount",{n:state.files.length}) : t("convert");
+  window.__bambuFileCount = state.files.length;
   clearBtn.hidden = state.files.length===0;
 }
 
@@ -558,12 +700,12 @@ function addFiles(list){
   });
   if(!state.tool.multiple) state.files=added.slice(0,1);
   else state.files=state.files.concat(added);
-  renderFiles(); resultsEl.innerHTML="";
+  renderFiles(); resultsEl.innerHTML=""; lastResults=null;
   if(rejected.length){
-    setStatus("err","Não aceito nesta ferramenta: <b>"+esc(rejected.join(", "))+"</b>. Esperado: "+esc(state.tool.hint)+".");
+    setStatusT("err","msg.rejected",{names:esc(rejected.join(", "))});
   }else if(added.length){
     var big=added.filter(function(f){return f.size>50*1048576;});
-    if(big.length) setStatus("warn","Arquivo grande ("+fmtSize(big[0].size)+"): a conversão roda no seu aparelho e pode demorar.");
+    if(big.length) setStatusT("warn","msg.bigFile",{size:fmtSize(big[0].size)});
     else clearStatus();
   }
   if(state.tool.id==="word-pdf" && state.files.length) showWordPreview(state.files[0]);
@@ -579,43 +721,48 @@ fileInput.addEventListener("change",function(){ addFiles(fileInput.files); fileI
 });
 drop.addEventListener("drop",function(e){ if(e.dataTransfer) addFiles(e.dataTransfer.files); });
 clearBtn.addEventListener("click",function(){
-  state.files=[]; renderFiles(); clearStatus(); resultsEl.innerHTML=""; previewEl.className="preview";
+  state.files=[]; lastResults=null; renderFiles(); clearStatus(); resultsEl.innerHTML=""; previewEl.className="preview";
 });
 
 function showWordPreview(file){
   if(!window.mammoth) return;
   file.arrayBuffer().then(function(buf){ return mammoth.convertToHtml({arrayBuffer:buf}); })
   .then(function(r){
-    $("previewSheet").innerHTML=r.value||"<p><em>Documento vazio.</em></p>";
+    $("previewSheet").innerHTML=r.value||"<p><em>"+esc(t("msg.emptyDoc"))+"</em></p>";
     previewEl.className="preview show";
   }).catch(function(){ previewEl.className="preview"; });
 }
 
 /* ---------- results ---------- */
-function showResults(items, note){
+function showResults(items, notes){
+  if(typeof notes==="string") notes = notes ? [{text:notes}] : [];
+  notes = notes || [];
+  lastResults = {items:items, notes:notes};
   resultsEl.innerHTML="";
   items.forEach(function(it){
-    var url=URL.createObjectURL(it.blob);
+    if(!it._url) it._url=URL.createObjectURL(it.blob);
     var div=document.createElement("div"); div.className="result";
     div.innerHTML='<div class="meta"><div class="name">'+esc(it.name)+'</div>'+
-      '<div class="size">'+fmtSize(it.blob.size)+' — pronto!</div></div>'+
-      '<a class="btn btn-primary" href="'+url+'" download="'+esc(it.name)+'">⬇ Baixar</a>';
+      '<div class="size">'+esc(t("msg.ready",{size:fmtSize(it.blob.size)}))+'</div></div>'+
+      '<a class="btn btn-primary" href="'+it._url+'" download="'+esc(it.name)+'">'+esc(t("msg.download"))+'</a>';
     resultsEl.appendChild(div);
   });
-  setStatus("ok","✓ Conversão concluída."+(note?" "+esc(note):"")+" Toque em <b>Baixar</b> para salvar.");
+  var noteText=notes.map(function(n){ return n.key ? t(n.key,n.params) : n.text; }).join(" ");
+  setStatus("ok", t("msg.done")+(noteText?" "+esc(noteText):"")+" "+t("msg.tapDownload"),
+    {kind:"ok", results:true});
 }
 
 /* ---------- conversions ---------- */
 function canvasToBlob(canvas,type,quality){
   return new Promise(function(res,rej){
-    canvas.toBlob(function(b){ b?res(b):rej(new Error("Falha ao gerar a imagem.")); },type,quality);
+    canvas.toBlob(function(b){ b?res(b):rej(errT("msg.imageGenFail")); },type,quality);
   });
 }
 function loadImage(file){
   return new Promise(function(res,rej){
     var url=URL.createObjectURL(file), img=new Image();
     img.onload=function(){ res({img:img,url:url}); };
-    img.onerror=function(){ URL.revokeObjectURL(url); rej(new Error("Não consegui ler a imagem "+file.name+".")); };
+    img.onerror=function(){ URL.revokeObjectURL(url); rej(errT("msg.imageReadFail",{name:file.name})); };
     img.src=url;
   });
 }
@@ -631,7 +778,7 @@ async function imageToPngBytes(file){
 
 async function renderHtmlToPdf(htmlContent, opts){
   needLib("html2canvas","html2canvas");
-  if(!window.jspdf) throw new Error("A biblioteca jsPDF não carregou. Recarregue a página.");
+  if(!window.jspdf) throw errT("msg.libLoad",{name:"jsPDF"});
   opts=opts||{};
   var pageKind=opts.page||"a4", landscape=!!opts.landscape;
   var pageWmm=pageKind==="letter"?215.9:210, pageHmm=pageKind==="letter"?279.4:297;
@@ -669,7 +816,7 @@ async function renderHtmlToPdf(htmlContent, opts){
       if(!first) pdf.addPage();
       pdf.addImage(slice.toDataURL("image/jpeg",0.92),"JPEG",0,0,pageWmm,imgHmm);
       first=false; y+=sliceH;
-      setStatus("info",'<span class="spinner"></span>Gerando PDF… página '+guard);
+      setStatusT("info","msg.generatingPdf",{page:guard},true);
       await tick();
     }
     return pdf.output("blob");
@@ -681,9 +828,9 @@ async function convertWordPdf(file){
   var buf=await file.arrayBuffer();
   var result;
   try{ result=await mammoth.convertToHtml({arrayBuffer:buf}); }
-  catch(e){ throw new Error("Não consegui ler esse .docx. Ele pode estar corrompido ou protegido por senha."); }
+  catch(e){ throw errT("msg.docxReadFail"); }
   if(!result.value || !result.value.replace(/<[^>]+>/g,"").trim())
-    throw new Error("O documento parece vazio — nada para converter.");
+    throw errT("msg.docEmpty");
   var marginPx={"estreita":38,"normal":72,"larga":110}[opt("margin")||"normal"];
   var blob=await renderHtmlToPdf(result.value,{page:opt("page")||"a4",marginPx:marginPx});
   return [{blob:blob,name:baseName(file.name)+".pdf"}];
@@ -711,10 +858,10 @@ async function extractPdfPages(file){
   var data=new Uint8Array(await file.arrayBuffer());
   var pdf;
   try{ pdf=await pdfjsLib.getDocument({data:data}).promise; }
-  catch(e){ throw new Error("Não consegui abrir esse PDF. Ele pode estar corrompido ou protegido por senha."); }
+  catch(e){ throw errT("msg.pdfOpenFail"); }
   var pages=[];
   for(var p=1;p<=pdf.numPages;p++){
-    setStatus("info",'<span class="spinner"></span>Lendo página '+p+" de "+pdf.numPages+"…");
+    setStatusT("info","msg.readingPage",{p:p,total:pdf.numPages},true);
     var page=await pdf.getPage(p);
     var tc=await page.getTextContent();
     pages.push(groupLines(tc.items));
@@ -808,8 +955,7 @@ async function buildDocx(pagesParas, keepBreaks){
 async function convertPdfWord(file){
   var pages=await extractPdfPages(file);
   var total=pages.reduce(function(s,p){return s+p.length;},0);
-  if(!total) throw new Error("Não encontrei texto nesse PDF — ele provavelmente é escaneado (só imagem). "+
-    "Para esse caso seria preciso OCR, que esta página não faz.");
+  if(!total) throw errT("msg.pdfNoText");
   var blob=await buildDocx(pages,(opt("breaks")||"sim")==="sim");
   return [{blob:blob,name:baseName(file.name)+".docx"}];
 }
@@ -821,7 +967,7 @@ async function convertImgPdf(files){
   var margin={"sem":0,"pequena":24,"normal":48}[opt("margin")||"pequena"];
   for(var i=0;i<files.length;i++){
     var f=files[i], ext=extOf(f.name), embedded, iw, ih;
-    setStatus("info",'<span class="spinner"></span>Adicionando imagem '+(i+1)+" de "+files.length+"…");
+    setStatusT("info","msg.addingImage",{i:i+1,total:files.length},true);
     await tick();
     if(ext==="jpg"||ext==="jpeg"){
       embedded=await doc.embedJpg(new Uint8Array(await f.arrayBuffer()));
@@ -845,26 +991,26 @@ async function convertImgPdf(files){
     page.drawImage(embedded,{x:(pw-w)/2,y:(ph-h)/2,width:w,height:h});
   }
   var bytes=await doc.save();
-  var name=files.length===1?baseName(files[0].name)+".pdf":"imagens.pdf";
+  var name=files.length===1?baseName(files[0].name)+".pdf":t("out.images")+".pdf";
   return [{blob:new Blob([bytes],{type:"application/pdf"}),name:name}];
 }
 
 async function loadPdfLib(file){
   needLib("pdf-lib","PDFLib");
   try{ return await PDFLib.PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true}); }
-  catch(e){ throw new Error("Não consegui abrir "+file.name+". Pode estar corrompido ou protegido por senha."); }
+  catch(e){ throw errT("msg.openFileFail",{name:file.name}); }
 }
 async function convertMerge(files){
   var out=await PDFLib.PDFDocument.create();
   for(var i=0;i<files.length;i++){
-    setStatus("info",'<span class="spinner"></span>Juntando '+(i+1)+" de "+files.length+": "+esc(files[i].name));
+    setStatusT("info","msg.merging",{i:i+1,total:files.length,name:esc(files[i].name)},true);
     await tick();
     var src=await loadPdfLib(files[i]);
     var copied=await out.copyPages(src,src.getPageIndices());
     copied.forEach(function(p){ out.addPage(p); });
   }
   var bytes=await out.save();
-  return [{blob:new Blob([bytes],{type:"application/pdf"}),name:"pdfs-juntados.pdf"}];
+  return [{blob:new Blob([bytes],{type:"application/pdf"}),name:t("out.merged")+".pdf"}];
 }
 function parseRanges(str,total){
   var pages=[], seen={};
@@ -873,14 +1019,14 @@ function parseRanges(str,total){
     var m=/^(\d+)\s*-\s*(\d+)$/.exec(part), single=/^(\d+)$/.exec(part);
     var a,b;
     if(m){ a=+m[1]; b=+m[2]; } else if(single){ a=b=+single[1]; }
-    else throw new Error('Não entendi "'+part+'". Use algo como 1-3, 5, 8-10.');
+    else throw errT("msg.rangeParseFail",{part:part});
     if(a>b){ var t=a;a=b;b=t; }
     for(var p=a;p<=b;p++){
-      if(p<1||p>total) throw new Error("Página "+p+" não existe — o PDF tem "+total+" página(s).");
+      if(p<1||p>total) throw errT("msg.pageNotExist",{p:p,total:total});
       if(!seen[p]){ seen[p]=1; pages.push(p); }
     }
   });
-  if(!pages.length) throw new Error("Informe quais páginas extrair, ex.: 1-3, 5.");
+  if(!pages.length) throw errT("msg.rangeEmpty");
   return pages;
 }
 async function convertSplit(file){
@@ -890,15 +1036,15 @@ async function convertSplit(file){
     needLib("JSZip","JSZip");
     var zip=new JSZip();
     for(var i=0;i<total;i++){
-      setStatus("info",'<span class="spinner"></span>Separando página '+(i+1)+" de "+total+"…");
+      setStatusT("info","msg.splittingPage",{i:i+1,total:total},true);
       await tick();
       var one=await PDFLib.PDFDocument.create();
       var copied=await one.copyPages(src,[i]);
       one.addPage(copied[0]);
-      zip.file(baseName(file.name)+"-pagina-"+(i+1)+".pdf",await one.save());
+      zip.file(baseName(file.name)+"-"+t("out.page")+"-"+(i+1)+".pdf",await one.save());
     }
     var blob=await zip.generateAsync({type:"blob"});
-    return [{blob:blob,name:baseName(file.name)+"-paginas.zip"}];
+    return [{blob:blob,name:baseName(file.name)+"-"+t("out.pages")+".zip"}];
   }
   var pages=parseRanges(opt("range")||"",total);
   var out=await PDFLib.PDFDocument.create();
@@ -906,7 +1052,7 @@ async function convertSplit(file){
   copied2.forEach(function(p){ out.addPage(p); });
   var bytes=await out.save();
   return [{blob:new Blob([bytes],{type:"application/pdf"}),
-           name:baseName(file.name)+"-paginas-"+pages.join("-")+".pdf"}];
+           name:baseName(file.name)+"-"+t("out.pages")+"-"+pages.join("-")+".pdf"}];
 }
 
 async function convertPdfImg(file){
@@ -914,11 +1060,11 @@ async function convertPdfImg(file){
   var data=new Uint8Array(await file.arrayBuffer());
   var pdf;
   try{ pdf=await pdfjsLib.getDocument({data:data}).promise; }
-  catch(e){ throw new Error("Não consegui abrir esse PDF. Ele pode estar corrompido ou protegido por senha."); }
+  catch(e){ throw errT("msg.pdfOpenFail"); }
   var format=opt("format")||"jpg", scale=parseFloat(opt("scale")||"1.5");
   var items=[];
   for(var p=1;p<=pdf.numPages;p++){
-    setStatus("info",'<span class="spinner"></span>Convertendo página '+p+" de "+pdf.numPages+"…");
+    setStatusT("info","msg.convertingPage",{p:p,total:pdf.numPages},true);
     await tick();
     var page=await pdf.getPage(p);
     var viewport=page.getViewport({scale:scale});
@@ -928,13 +1074,13 @@ async function convertPdfImg(file){
     ctx.fillStyle="#fff"; ctx.fillRect(0,0,canvas.width,canvas.height);
     await page.render({canvasContext:ctx,viewport:viewport}).promise;
     var blob=await canvasToBlob(canvas,format==="png"?"image/png":"image/jpeg",0.9);
-    items.push({blob:blob,name:baseName(file.name)+"-pagina-"+p+"."+format});
+    items.push({blob:blob,name:baseName(file.name)+"-"+t("out.page")+"-"+p+"."+format});
   }
   if(items.length>1 && window.JSZip){
     var zip=new JSZip();
     items.forEach(function(it){ zip.file(it.name,it.blob); });
     items.push({blob:await zip.generateAsync({type:"blob"}),
-                name:baseName(file.name)+"-imagens.zip"});
+                name:baseName(file.name)+"-"+t("out.images")+".zip"});
   }
   return items;
 }
@@ -944,7 +1090,7 @@ async function convertImgFormat(files){
   var mime={"png":"image/png","jpg":"image/jpeg","webp":"image/webp"}[format];
   var items=[];
   for(var i=0;i<files.length;i++){
-    setStatus("info",'<span class="spinner"></span>Convertendo '+(i+1)+" de "+files.length+"…");
+    setStatusT("info","msg.convertingItem",{i:i+1,total:files.length},true);
     await tick();
     var loaded=await loadImage(files[i]);
     var c=document.createElement("canvas");
@@ -954,7 +1100,7 @@ async function convertImgFormat(files){
     ctx.drawImage(loaded.img,0,0);
     URL.revokeObjectURL(loaded.url);
     var blob=await canvasToBlob(c,mime,0.92);
-    if(blob.type!==mime) throw new Error("Seu navegador não consegue gerar "+format.toUpperCase()+". Tente PNG ou JPG.");
+    if(blob.type!==mime) throw errT("msg.browserNoFormat",{format:format.toUpperCase()});
     items.push({blob:blob,name:baseName(files[i].name)+"."+format});
   }
   return items;
@@ -965,11 +1111,11 @@ async function convertPdfText(file){
   var pages=await extractPdfPages(file);
   var lines=[];
   pages.forEach(function(paras,i){
-    if(pages.length>1) lines.push("--- Página "+(i+1)+" ---","");
+    if(pages.length>1) lines.push(t("msg.pageHeading",{n:i+1}),"");
     paras.forEach(function(p){ lines.push(p.text,""); });
   });
   var text=lines.join("\n").trim();
-  if(!text) throw new Error("Não encontrei texto nesse PDF — ele provavelmente é escaneado (só imagem). Para esse caso seria preciso OCR, que o BambuPDF não faz.");
+  if(!text) throw errT("msg.pdfNoText");
   return [{blob:new Blob(["\ufeff"+text],{type:"text/plain;charset=utf-8"}),name:baseName(file.name)+".txt"}];
 }
 
@@ -977,8 +1123,8 @@ async function convertExcelPdf(file){
   needLib("SheetJS (Excel)","XLSX");
   var wb;
   try{ wb=XLSX.read(await file.arrayBuffer(),{type:"array"}); }
-  catch(e){ throw new Error("Não consegui ler essa planilha. Confira se o arquivo não está corrompido ou protegido por senha."); }
-  if(!wb.SheetNames.length) throw new Error("A planilha não tem nenhuma aba.");
+  catch(e){ throw errT("msg.spreadsheetReadFail"); }
+  if(!wb.SheetNames.length) throw errT("msg.spreadsheetNoSheets");
   var html="", maxCols=0;
   wb.SheetNames.forEach(function(name){
     var rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:false,defval:""});
@@ -994,7 +1140,7 @@ async function convertExcelPdf(file){
     });
     html+="</table>";
   });
-  if(!html) throw new Error("A planilha parece vazia — nada para converter.");
+  if(!html) throw errT("msg.spreadsheetEmpty");
   var orient=opt("orient")||"auto";
   var landscape=orient==="landscape"||(orient==="auto"&&maxCols>6);
   var blob=await renderHtmlToPdf(html,{page:opt("page")||"a4",landscape:landscape,marginPx:40});
@@ -1005,16 +1151,16 @@ async function convertPptxPdf(file){
   needLib("JSZip","JSZip");
   var zip;
   try{ zip=await JSZip.loadAsync(await file.arrayBuffer()); }
-  catch(e){ throw new Error("Não consegui abrir esse .pptx. Ele pode estar corrompido."); }
+  catch(e){ throw errT("msg.pptxOpenFail"); }
   var slideNames=Object.keys(zip.files).filter(function(n){
     return /^ppt\/slides\/slide\d+\.xml$/.test(n);
   }).sort(function(a,b){
     return parseInt(a.match(/(\d+)\.xml$/)[1],10)-parseInt(b.match(/(\d+)\.xml$/)[1],10);
   });
-  if(!slideNames.length) throw new Error("Não encontrei slides nesse arquivo .pptx.");
+  if(!slideNames.length) throw errT("msg.pptxNoSlides");
   var html="";
   for(var i=0;i<slideNames.length;i++){
-    setStatus("info",'<span class="spinner"></span>Lendo slide '+(i+1)+" de "+slideNames.length+"…");
+    setStatusT("info","msg.readingSlide",{i:i+1,total:slideNames.length},true);
     await tick();
     var xml=await zip.file(slideNames[i]).async("string");
     var doc=new DOMParser().parseFromString(xml,"application/xml");
@@ -1024,11 +1170,11 @@ async function convertPptxPdf(file){
       Array.prototype.forEach.call(p.getElementsByTagName("a:t"),function(t){ txt+=t.textContent; });
       txt=txt.trim(); if(txt) paras.push(txt);
     });
-    html+=(i>0?"<hr>":"")+"<h2>Slide "+(i+1)+"</h2>";
+    html+=(i>0?"<hr>":"")+"<h2>"+esc(t("msg.slide",{n:i+1}))+"</h2>";
     if(paras.length){
       html+="<h1>"+esc(paras[0])+"</h1>";
       paras.slice(1).forEach(function(t){ html+="<p>"+esc(t)+"</p>"; });
-    }else html+="<p><em>(slide sem texto)</em></p>";
+    }else html+="<p><em>"+esc(t("msg.slideNoText"))+"</em></p>";
     /* imagens do slide via rels */
     var relsName=slideNames[i].replace("ppt/slides/","ppt/slides/_rels/")+".rels";
     if(zip.file(relsName)){
@@ -1055,10 +1201,10 @@ async function convertPdfExcel(file){
   var data=new Uint8Array(await file.arrayBuffer());
   var pdf;
   try{ pdf=await pdfjsLib.getDocument({data:data}).promise; }
-  catch(e){ throw new Error("Não consegui abrir esse PDF. Ele pode estar corrompido ou protegido por senha."); }
+  catch(e){ throw errT("msg.pdfOpenFail"); }
   var wb=XLSX.utils.book_new(), totalCells=0;
   for(var p=1;p<=pdf.numPages;p++){
-    setStatus("info",'<span class="spinner"></span>Lendo página '+p+" de "+pdf.numPages+"…");
+    setStatusT("info","msg.readingPage",{p:p,total:pdf.numPages},true);
     await tick();
     var page=await pdf.getPage(p);
     var tc=await page.getTextContent();
@@ -1067,10 +1213,10 @@ async function convertPdfExcel(file){
       totalCells+=r.text.split(/\s{2,}|\t/).length;
       return r.text.split(/\s{2,}|\t/).map(function(c){return c.trim();});
     });
-    var ws=XLSX.utils.aoa_to_sheet(aoa.length?aoa:[["(sem texto nesta página)"]]);
-    XLSX.utils.book_append_sheet(wb,ws,"Página "+p);
+    var ws=XLSX.utils.aoa_to_sheet(aoa.length?aoa:[[t("msg.noTextPage")]]);
+    XLSX.utils.book_append_sheet(wb,ws,t("msg.sheetPage",{n:p}));
   }
-  if(!totalCells) throw new Error("Não encontrei texto nesse PDF — ele provavelmente é escaneado (só imagem) e precisaria de OCR.");
+  if(!totalCells) throw errT("msg.pdfNoText");
   var out=XLSX.write(wb,{bookType:"xlsx",type:"array"});
   return [{blob:new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),
            name:baseName(file.name)+".xlsx"}];
@@ -1088,7 +1234,7 @@ async function convertRotate(file){
     page.setRotation(PDFLib.degrees((page.getRotation().angle+angle)%360));
   });
   var bytes=await doc.save();
-  return [{blob:new Blob([bytes],{type:"application/pdf"}),name:baseName(file.name)+"-girado.pdf"}];
+  return [{blob:new Blob([bytes],{type:"application/pdf"}),name:baseName(file.name)+"-"+t("out.rotated")+".pdf"}];
 }
 
 async function convertOrganize(file){
@@ -1096,23 +1242,21 @@ async function convertOrganize(file){
   var total=doc.getPageCount();
   var mode=opt("mode")||"reorder";
   var pagesStr=(opt("pages")||"").trim();
-  if(!pagesStr) throw new Error(mode==="reorder"
-    ? "Informe a nova ordem das páginas, ex.: 3, 1, 2, 4. O PDF tem "+total+" página(s)."
-    : "Informe as páginas para remover, ex.: 2, 5. O PDF tem "+total+" página(s).");
+  if(!pagesStr) throw errT(mode==="reorder"?"msg.organizeOrderEmpty":"msg.organizeRemoveEmpty",{total:total});
   var listed=parseRanges(pagesStr,total);
   var order;
   if(mode==="reorder"){ order=listed; }
   else{
     order=[];
     for(var i=1;i<=total;i++) if(listed.indexOf(i)<0) order.push(i);
-    if(!order.length) throw new Error("Você marcou todas as páginas para remover — sobraria um PDF vazio.");
+    if(!order.length) throw errT("msg.organizeRemoveAll");
   }
   var out=await PDFLib.PDFDocument.create();
   var copied=await out.copyPages(doc,order.map(function(p){return p-1;}));
   copied.forEach(function(pg){ out.addPage(pg); });
   var bytes=await out.save();
   return [{blob:new Blob([bytes],{type:"application/pdf"}),
-           name:baseName(file.name)+(mode==="reorder"?"-reordenado.pdf":"-sem-paginas.pdf")}];
+           name:baseName(file.name)+(mode==="reorder"?"-"+t("out.reordered")+".pdf":"-"+t("out.withoutPages")+".pdf")}];
 }
 
 async function convertCompressPdf(file){
@@ -1123,10 +1267,10 @@ async function convertCompressPdf(file){
   var data=new Uint8Array(await file.arrayBuffer());
   var pdf;
   try{ pdf=await pdfjsLib.getDocument({data:data}).promise; }
-  catch(e){ throw new Error("Não consegui abrir esse PDF. Ele pode estar corrompido ou protegido por senha."); }
+  catch(e){ throw errT("msg.pdfOpenFail"); }
   var out=await PDFLib.PDFDocument.create();
   for(var p=1;p<=pdf.numPages;p++){
-    setStatus("info",'<span class="spinner"></span>Comprimindo página '+p+" de "+pdf.numPages+"…");
+    setStatusT("info","msg.compressingPage",{p:p,total:pdf.numPages},true);
     await tick();
     var page=await pdf.getPage(p);
     var viewport=page.getViewport({scale:scale});
@@ -1144,15 +1288,15 @@ async function convertCompressPdf(file){
   var bytes=await out.save();
   var result=new Blob([bytes],{type:"application/pdf"});
   var note=result.size<file.size
-    ? "Tamanho: "+fmtSize(file.size)+" → "+fmtSize(result.size)+"."
-    : "Atenção: o resultado ("+fmtSize(result.size)+") ficou maior que o original ("+fmtSize(file.size)+") — esse PDF já era leve. Vale manter o original.";
-  return {items:[{blob:result,name:baseName(file.name)+"-comprimido.pdf"}],note:note};
+    ? {key:"msg.compressSize",params:{from:fmtSize(file.size),to:fmtSize(result.size)}}
+    : {key:"msg.compressBigger",params:{result:fmtSize(result.size),original:fmtSize(file.size)}};
+  return {items:[{blob:result,name:baseName(file.name)+"-"+t("out.compressedPdf")+".pdf"}],note:note};
 }
 
 async function convertWatermark(file){
   var doc=await loadPdfLib(file);
   var text=(opt("text")||"").trim();
-  if(!text) throw new Error("Digite o texto da marca d'água.");
+  if(!text) throw errT("msg.watermarkEmpty");
   var opacity=parseFloat(opt("opacity")||"0.18");
   var colors={cinza:[0.45,0.45,0.45],vermelho:[0.85,0.15,0.1],azul:[0.1,0.25,0.75]};
   var c=colors[opt("color")||"cinza"]||colors.cinza;
@@ -1168,19 +1312,19 @@ async function convertWatermark(file){
     });
   });
   var bytes=await doc.save();
-  return [{blob:new Blob([bytes],{type:"application/pdf"}),name:baseName(file.name)+"-marca-dagua.pdf"}];
+  return [{blob:new Blob([bytes],{type:"application/pdf"}),name:baseName(file.name)+"-"+t("out.watermarked")+".pdf"}];
 }
 
 async function convertPageNumbers(file){
   var doc=await loadPdfLib(file);
   var pos=opt("pos")||"bottom-center", format=opt("format")||"n";
   var start=parseInt(opt("start")||"1",10);
-  if(isNaN(start)) throw new Error("O número inicial precisa ser um número, ex.: 1.");
+  if(isNaN(start)) throw errT("msg.startNumberInvalid");
   var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);
   var pages=doc.getPages(), total=pages.length;
   pages.forEach(function(page,i){
     var n=start+i;
-    var label=format==="pagina"?"Página "+n:format==="de"?"Página "+n+" de "+(start+total-1):String(n);
+    var label=format==="pagina"?t("msg.pageLabel",{n:n}):format==="de"?t("msg.pageOfLabel",{n:n,total:start+total-1}):String(n);
     var size=11, tw=font.widthOfTextAtSize(label,size);
     var w=page.getWidth(), h=page.getHeight(), margin=28;
     var x=pos.indexOf("right")>-1?w-margin-tw:pos.indexOf("left")>-1?margin:(w-tw)/2;
@@ -1188,17 +1332,17 @@ async function convertPageNumbers(file){
     page.drawText(label,{x:x,y:y,size:size,font:font,color:PDFLib.rgb(0.25,0.28,0.38)});
   });
   var bytes=await doc.save();
-  return [{blob:new Blob([bytes],{type:"application/pdf"}),name:baseName(file.name)+"-numerado.pdf"}];
+  return [{blob:new Blob([bytes],{type:"application/pdf"}),name:baseName(file.name)+"-"+t("out.numbered")+".pdf"}];
 }
 
 async function convertSign(file){
-  if(!signDrawn) throw new Error("Desenhe sua assinatura na área indicada antes de converter.");
+  if(!signDrawn) throw errT("msg.signDrawFirst");
   var doc=await loadPdfLib(file);
   var total=doc.getPageCount();
   var pageStr=(opt("page")||"").trim();
   var pageNum=pageStr?parseInt(pageStr,10):total;
   if(isNaN(pageNum)||pageNum<1||pageNum>total)
-    throw new Error("Página inválida — o PDF tem "+total+" página(s). Deixe vazio para assinar a última.");
+    throw errT("msg.signPageInvalid",{total:total});
   var canvas=$("signPad");
   /* recorta as bordas vazias da assinatura */
   var ctx=canvas.getContext("2d");
@@ -1232,7 +1376,7 @@ async function convertSign(file){
         :page.getWidth()-margin-targetW;
   page.drawImage(embedded,{x:x,y:margin,width:targetW,height:targetH});
   var bytes=await doc.save();
-  return [{blob:new Blob([bytes],{type:"application/pdf"}),name:baseName(file.name)+"-assinado.pdf"}];
+  return [{blob:new Blob([bytes],{type:"application/pdf"}),name:baseName(file.name)+"-"+t("out.signed")+".pdf"}];
 }
 
 async function convertImgCompress(files){
@@ -1242,7 +1386,7 @@ async function convertImgCompress(files){
   var mime={"png":"image/png","jpg":"image/jpeg","webp":"image/webp"}[format];
   var items=[], before=0, after=0;
   for(var i=0;i<files.length;i++){
-    setStatus("info",'<span class="spinner"></span>Comprimindo '+(i+1)+" de "+files.length+"…");
+    setStatusT("info","msg.compressingItem",{i:i+1,total:files.length},true);
     await tick();
     var loaded=await loadImage(files[i]);
     var w=loaded.img.naturalWidth, h=loaded.img.naturalHeight;
@@ -1254,24 +1398,20 @@ async function convertImgCompress(files){
     URL.revokeObjectURL(loaded.url);
     var blob=await canvasToBlob(c,mime,quality);
     before+=files[i].size; after+=blob.size;
-    items.push({blob:blob,name:baseName(files[i].name)+"-comprimida."+format});
+    items.push({blob:blob,name:baseName(files[i].name)+"-"+t("out.compressedImg")+"."+format});
   }
-  return {items:items,note:"Tamanho total: "+fmtSize(before)+" → "+fmtSize(after)+"."};
+  return {items:items,note:{key:"msg.totalSize",params:{from:fmtSize(before),to:fmtSize(after)}}};
 }
 
 
 var NOTES={
-  "word-pdf":"Confira a formatação: fontes e efeitos avançados do Word podem sair diferentes.",
-  "pdf-word":"O .docx traz o texto editável; o layout exato do PDF não é reproduzido.",
-  "pptx-pdf":"O PDF traz o texto e as imagens dos slides; o layout e as animações do PowerPoint não são reproduzidos.",
-  "pdf-excel":"Confira as colunas: tabelas complexas podem precisar de ajuste na planilha.",
-  "compress-pdf":"Lembrete: as páginas viraram imagem e o texto não é mais selecionável.",
-  "sign":"Assinatura aplicada. Confira a posição antes de enviar o documento."
+  "word-pdf":"notes.wordPdf", "pdf-word":"notes.pdfWord", "pptx-pdf":"notes.pptxPdf",
+  "pdf-excel":"notes.pdfExcel", "compress-pdf":"notes.compressPdf", "sign":"notes.sign"
 };
 convertBtn.addEventListener("click",async function(){
   if(!state.files.length) return;
-  convertBtn.disabled=true; resultsEl.innerHTML="";
-  setStatus("info",'<span class="spinner"></span>Convertendo…');
+  convertBtn.disabled=true; resultsEl.innerHTML=""; lastResults=null;
+  setStatusT("info","msg.converting",{},true);
   await tick();
   try{
     var id=state.tool.id, items;
@@ -1293,16 +1433,22 @@ convertBtn.addEventListener("click",async function(){
     else if(id==="sign") items=await convertSign(state.files[0]);
     else if(id==="img-compress") items=await convertImgCompress(state.files);
     else items=await convertImgFormat(state.files);
-    var note=NOTES[id]||"";
-    if(items && items.items){ note=(items.note?items.note+" ":"")+note; items=items.items; }
-    showResults(items,note);
+    var notes=[];
+    if(items && items.items){ if(items.note) notes.push(items.note); items=items.items; }
+    if(NOTES[id]) notes.push({key:NOTES[id]});
+    showResults(items,notes);
   }catch(err){
-    setStatus("err","✕ "+esc(err && err.message ? err.message : "Algo deu errado na conversão. Tente outro arquivo."));
+    if(err && err.i18nKey)
+      setStatus("err","✕ "+esc(t(err.i18nKey,err.i18nParams)),
+        {kind:"err",errorKey:err.i18nKey,errorParams:err.i18nParams});
+    else
+      setStatusT("err","msg.genericError",{});
   }finally{
     renderFiles();
   }
 });
 
+renderGrid(); renderCats(); window.__bambuApplyLanguage=applyLanguage;
 selectTool("word-pdf",false);
 </script>
 </body>
