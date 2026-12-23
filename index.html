@@ -493,7 +493,18 @@ Array.prototype.forEach.call(document.querySelectorAll("#langSwitch button"), fu
 bambuApplyStatic();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/* pdf.js 4.2.67: versao corrigida da CVE-2024-4367, a antiga permitia
+   JavaScript de PDF malicioso rodar no dominio. Carrega como modulo e
+   expoe window.pdfjsLib para o restante do codigo. */
+window.bambuPdfjsReady = (async function(){
+  var m = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.min.mjs");
+  m.GlobalWorkerOptions.workerSrc =
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.worker.min.mjs";
+  window.pdfjsLib = m;
+  return m;
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -501,8 +512,13 @@ bambuApplyStatic();
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 "use strict";
-if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
-  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+async function openPdf(data){
+  await window.bambuPdfjsReady;
+  return pdfjsLib.getDocument({data:data, isEvalSupported:false,
+    standardFontDataUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/standard_fonts/",
+    cMapUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/cmaps/",
+    cMapPacked:true}).promise;
+}
 
 var ICONS = {
   doc:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>',
@@ -992,10 +1008,10 @@ function findCut(canvas,y,sliceH){
 }
 
 async function extractPdfPages(file){
-  needLib("PDF.js","pdfjsLib");
+  
   var data=new Uint8Array(await file.arrayBuffer());
   var pdf;
-  try{ pdf=await pdfjsLib.getDocument({data:data}).promise; }
+  try{ pdf=await openPdf(data); }
   catch(e){ throw errT("msg.pdfOpenFail"); }
   var pages=[];
   for(var p=1;p<=pdf.numPages;p++){
@@ -1194,10 +1210,10 @@ async function convertSplit(file){
 }
 
 async function convertPdfImg(file){
-  needLib("pdfjsLib","pdfjsLib");
+  
   var data=new Uint8Array(await file.arrayBuffer());
   var pdf;
-  try{ pdf=await pdfjsLib.getDocument({data:data}).promise; }
+  try{ pdf=await openPdf(data); }
   catch(e){ throw errT("msg.pdfOpenFail"); }
   var format=opt("format")||"jpg", scale=parseFloat(opt("scale")||"1.5");
   var items=[];
@@ -1335,10 +1351,10 @@ async function convertPptxPdf(file){
 
 async function convertPdfExcel(file){
   needLib("SheetJS (Excel)","XLSX");
-  needLib("PDF.js","pdfjsLib");
+  
   var data=new Uint8Array(await file.arrayBuffer());
   var pdf;
-  try{ pdf=await pdfjsLib.getDocument({data:data}).promise; }
+  try{ pdf=await openPdf(data); }
   catch(e){ throw errT("msg.pdfOpenFail"); }
   var wb=XLSX.utils.book_new(), totalCells=0;
   for(var p=1;p<=pdf.numPages;p++){
@@ -1398,13 +1414,13 @@ async function convertOrganize(file){
 }
 
 async function convertCompressPdf(file){
-  needLib("PDF.js","pdfjsLib"); needLib("pdf-lib","PDFLib");
+   needLib("pdf-lib","PDFLib");
   var level=opt("level")||"media";
   var scale={"leve":1.6,"media":1.25,"forte":0.9}[level];
   var quality={"leve":0.82,"media":0.68,"forte":0.5}[level];
   var data=new Uint8Array(await file.arrayBuffer());
   var pdf;
-  try{ pdf=await pdfjsLib.getDocument({data:data}).promise; }
+  try{ pdf=await openPdf(data); }
   catch(e){ throw errT("msg.pdfOpenFail"); }
   var out=await PDFLib.PDFDocument.create();
   for(var p=1;p<=pdf.numPages;p++){
